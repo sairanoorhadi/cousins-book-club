@@ -1,5 +1,5 @@
 {
-  "rev": 1802,
+  "rev": 1803,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1604,6 +1604,16 @@
           "byIds": [
             "mb-saira",
             "mb-munn9nj7dj0fl"
+          ]
+        },
+        {
+          "id": "disc-c57eda83-da3",
+          "text": "Does Orion like the idea of him and El together?",
+          "by": "",
+          "byIds": [
+            "mb-saira",
+            "mb-munn9nj7dj0fl",
+            "mb-mtcdg54c8cyyc"
           ]
         }
       ],
