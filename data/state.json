@@ -1,5 +1,5 @@
 {
-  "rev": 1816,
+  "rev": 1817,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1686,7 +1686,8 @@
         }
       ],
       "ready": [
-        "mb-saira"
+        "mb-saira",
+        "mb-mv75yt4orjyed"
       ],
       "sent": {}
     },
