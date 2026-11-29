@@ -1,5 +1,5 @@
 {
-  "rev": 1811,
+  "rev": 1812,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3390,6 +3390,23 @@
       "parent": null,
       "at": "2026-10-29T00:50:52.083Z",
       "resultsHidden": true
+    },
+    {
+      "id": "nom-mx2b8g5cejx05",
+      "type": "nomination",
+      "kind": "nominate",
+      "candidates": [],
+      "opensAt": "2026-11-29T23:00:00.000Z",
+      "closesAt": "2026-12-06T23:00:00.000Z",
+      "cancelledAt": null,
+      "closedAt": null,
+      "turnout": 0,
+      "nominated": [],
+      "totals": null,
+      "winner": null,
+      "tied": null,
+      "parent": null,
+      "at": "2026-11-29T20:47:09.504Z"
     }
   ]
 }
