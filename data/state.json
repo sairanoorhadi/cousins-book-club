@@ -1,5 +1,5 @@
 {
-  "rev": 1799,
+  "rev": 1800,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1495,7 +1495,8 @@
             "mb-saira",
             "mb-mt3zx2lgcj3x8",
             "mb-mv75yt4orjyed"
-          ]
+          ],
+          "carried": true
         },
         {
           "id": "pred-b1bbccb2-8a9",
@@ -1573,6 +1574,16 @@
             "mb-munn9nj7dj0fl",
             "mb-mv75yt4orjyed",
             "mb-mtcdg54c8cyyc"
+          ]
+        },
+        {
+          "id": "pred-a16ca30b-2f9",
+          "text": "Orion is part mal",
+          "by": "",
+          "byIds": [
+            "mb-saira",
+            "mb-mt3zx2lgcj3x8",
+            "mb-mv75yt4orjyed"
           ]
         }
       ],
