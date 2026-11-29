@@ -2297,8 +2297,7 @@ a.getrow:hover{background:var(--sunk)}
         <button class="tabbtn" role="tab" id="tab-recs" aria-controls="panel-recs" aria-selected="true" type="button">Recommendations</button>
         <!-- Hidden rather than absent: tabGroup() binds its click once at boot,
              so the button has to exist even when there is no round to show. -->
-        <button class="tabbtn" role="tab" id="tab-nominations" aria-controls="panel-nominations" aria-selected="false" type="button" hidden>Nominations</button>
-        <button class="tabbtn" role="tab" id="tab-short" aria-controls="panel-short" aria-selected="false" type="button">Next Book &ndash; Shortlist</button>
+        <button class="tabbtn" role="tab" id="tab-nominations" aria-controls="panel-nominations" aria-selected="false" type="button" hidden>Nominations &amp; Voting</button>
         <button class="tabbtn" role="tab" id="tab-suggest" aria-controls="panel-suggest" aria-selected="false" type="button">Suggest a Book</button>
       </div>
       <div class="tabpanel" role="tabpanel" id="panel-recs" aria-labelledby="tab-recs">
@@ -2307,22 +2306,27 @@ a.getrow:hover{background:var(--sunk)}
         <div class="recgrid" id="recGrid"></div>
         <div id="recPageBot"></div>
       </div>
+      <!-- Nominations and the vote are two halves of the same question, and
+           they never run at once: a vote is launched from what a nominations
+           round produced, which is the moment nomTabRound() lets go. So one
+           tab, with the half that has something to say showing. -->
       <div class="tabpanel" role="tabpanel" id="panel-nominations" aria-labelledby="tab-nominations" hidden>
-        <div id="nomHead"></div>
-        <!-- The Pile's own Filter & Sort panel renders into whichever of these
-             two hosts is on screen, so its element ids are never duplicated. -->
-        <div id="nomFilters"></div>
-        <div id="nomPageTop"></div>
-        <div class="recgrid" id="nomGrid"></div>
-        <div id="nomPageBot"></div>
-        <p class="hint" style="margin-top:18px" id="nomBrowseWrap">
-          <button class="btn btn--sm btn--ghost" type="button" id="nomBrowseAll">Browse all recommendations to nominate a book</button>
-        </p>
-      </div>
-      <div class="tabpanel" role="tabpanel" id="panel-short" aria-labelledby="tab-short" hidden>
-        <p class="focusnote" style="margin-bottom:18px">The books in the running for the next read. The organiser shortlists them from the recommendations.</p>
-        <div class="recgrid" id="shortGrid"></div>
-        <div id="voteBox"></div>
+        <div id="nomsBlock">
+          <div id="nomHead"></div>
+          <!-- The Pile's own Filter & Sort panel renders into whichever of these
+               two hosts is on screen, so its element ids are never duplicated. -->
+          <div id="nomFilters"></div>
+          <div id="nomPageTop"></div>
+          <div class="recgrid" id="nomGrid"></div>
+          <div id="nomPageBot"></div>
+          <p class="hint" style="margin-top:18px" id="nomBrowseWrap">
+            <button class="btn btn--sm btn--ghost" type="button" id="nomBrowseAll">Browse all recommendations to nominate a book</button>
+          </p>
+        </div>
+        <div id="voteBlock" hidden>
+          <div class="recgrid" id="voteGrid"></div>
+          <div id="voteBox"></div>
+        </div>
       </div>
       <div class="tabpanel" role="tabpanel" id="panel-suggest" aria-labelledby="tab-suggest" hidden>
         <!-- Shown in place of the form when nobody is signed in. The form is
@@ -3755,7 +3759,7 @@ function adoptFreshNotes(rawContent){
       v.nominated = f.nominated;
       v.totals = f.totals;
       /* Written by the script when results are hidden or shown again, and it
-         is the thing that decides whether the shortlist tab draws them. */
+         is the thing that decides whether the public tab draws them. */
       v.resultsHidden = f.resultsHidden;
       v.winner = f.winner;
       v.tied = f.tied;
@@ -3904,7 +3908,7 @@ var DEV_SAFE = ["ping", "details", "summarise", "images", "agenote"];
    older than this will take a save, answer that it worked, and quietly drop
    whatever that version had not been taught about — which is exactly how a
    summary could be typed, saved and lost with a success message over it. */
-var SCRIPT_WANT = "2026-10-29a";
+var SCRIPT_WANT = "2026-11-29a";
 
 /* Add ?debug=endpoint to the address to watch every call to the script go
    out and come back: the kind, the URL, the status, how long it took and the
@@ -6268,8 +6272,8 @@ function renderVoteCta(){
   var r = currentRound();
   if(r && roundTypeOf(r) === "nomination"){ renderNomCta(host, r); return; }
   var v = currentVote(), st = voteStatusOf(v);
-  /* Closed is as silent as cancelled. The result lives on the shortlist tab
-     and the winner lives under Up next; the top of the page says nothing. */
+  /* Closed is as silent as cancelled. The result lives on the Nominations &
+     Voting tab and the winner lives under Up next; the top says nothing. */
   if(!v || st === "cancelled" || st === "closed"){ host.innerHTML = ""; return; }
   var mem = myMember(), total = voteMembers().length;
   var covers = '<div class="votecta__covers">' + (v.candidates || []).slice(0, 10).map(function(c){
@@ -6279,14 +6283,14 @@ function renderVoteCta(){
   }).join("") + "</div>";
 
   if(st === "scheduled"){
-    host.innerHTML = '<a class="votecta votecta--quiet" href="#recs-shortlist">' +
+    host.innerHTML = '<a class="votecta votecta--quiet" href="#recs-nominations">' +
       '<span class="votecta__head"><h2>Voting opens soon</h2>' +
         '<span class="votecta__when">' + esc(voteWhen(v.opensAt)) + "</span></span>" +
       covers + '<span class="votecta__go">See who is standing →</span></a>';
     return;
   }
   var voted = !!voteMine;
-  host.innerHTML = '<a class="votecta' + (voted ? " votecta--quiet" : "") + '" href="#recs-shortlist">' +
+  host.innerHTML = '<a class="votecta' + (voted ? " votecta--quiet" : "") + '" href="#recs-nominations">' +
     '<span class="votecta__head"><h2>' +
       (voted ? "Thanks — your vote is in" : "Voting is open") + "</h2>" +
       '<span class="votecta__when">' +
@@ -6305,7 +6309,7 @@ function renderNomCta(host, r){
   var st = voteStatusOf(r);
   /* Closed is as silent as cancelled, for the same reason the vote's result
      is: the outcome is announced in Discord and the nominated books are on
-     the shortlist. There is no timer to run down and no flag to clear --
+     the tab itself. There is no timer to run down and no flag to clear --
      there is simply nothing drawn. */
   if(st === "cancelled" || st === "closed"){ host.innerHTML = ""; return; }
   if(st === "scheduled"){
@@ -6603,16 +6607,21 @@ async function nomRefresh(alsoMine){
     nomFreshAt = Date.now();
   }catch(e){}
   if(alsoMine) await nomLoadMine();
-  renderNomHead(); renderNomGrid(); renderNomTabVisibility();
+  renderNomHead(); renderNomGrid(); renderVoteGrid(); renderVote();
+  renderNomTabVisibility();
 }
 function renderNomTabVisibility(){
   var btn = $("tab-nominations");
   if(!btn) return;
-  var on = nomTabOn();
+  /* A vote launched out of a round keeps the tab: the nominations half goes
+     quiet and the ballot takes its place. The tab only leaves when neither
+     half has anything to say. */
+  var on = nvTabOn();
   btn.hidden = !on;
-  /* If it is showing and then stops -- a vote launched, or it was put away --
-     whoever was looking at it is moved somewhere that still exists. */
-  if(!on && nomTabVisible()) tabShow(["recs","nominations","short","suggest"], "tab-", "recs");
+  renderNomPanel();
+  /* If it is showing and then stops -- the round was put away, or the results
+     were -- whoever was looking at it is moved somewhere that still exists. */
+  if(!on && nomTabVisible()) tabShow(["recs","nominations","suggest"], "tab-", "recs");
 }
 function renderNomHead(){
   var host = $("nomHead"); if(!host) return;
@@ -6652,7 +6661,10 @@ function renderRecFilters(){
   /* One panel, rendered into whichever of the two tabs is on screen -- its
      sliders and chips carry element ids, and two copies would duplicate
      every one of them. */
-  var onNom = nomTabVisible();
+  /* Only when the nominations half is the one showing: while the tab is on
+     the ballot, #nomFilters is inside a hidden block and the Pile would be
+     left with no filters at all. */
+  var onNom = nomTabVisible() && nomTabOn();
   var other = $(onNom ? "recFilters" : "nomFilters");
   if(other) other.innerHTML = "";
   var host = $(onNom ? "nomFilters" : "recFilters");
@@ -6884,12 +6896,12 @@ function renderRecGrid(){ renderGridFor("recs", approvedRecs()); }
 function renderNomGrid(){ renderGridFor("noms", nominatedRecs()); }
 
 /* ---------- the Nominations tab ----------
-   It shows while a round is worth looking at: scheduled, open, or closed and
-   not yet answered by a vote. Once a vote exists for the books it produced,
-   the Shortlist tab is the better place to look and this one gets out of the
-   way -- unless that vote is cancelled, in which case the question is open
-   again and so is the tab. The organiser can also put it away by hand, and
-   archiving a round takes its tab with it. */
+   The nominations half shows while a round is worth looking at: scheduled,
+   open, or closed and not yet answered by a vote. Once a vote exists for the
+   books it produced, the ballot is the better thing to show and this half
+   stands down -- unless that vote is cancelled, in which case the question is
+   open again and so is the half. The organiser can also put it away by hand,
+   and archiving a round takes it with it. */
 function nomSupersededByVote(r){
   var list = allRounds(), seen = false;
   for(var i = 0; i < list.length; i++){
@@ -6912,6 +6924,23 @@ function nomTabRound(){
 }
 function nomTabOn(){ return !!nomTabRound(); }
 
+/* ---------- the vote half of the same tab ----------
+   The window a vote is worth a tab for is exactly the window renderVote()
+   draws something in: scheduled, open, or closed with its results still on
+   the site. A cancelled vote never asked anything, a hidden result has been
+   put away, and an archived round is out of the drawer altogether. */
+function voteTabRound(){
+  var v = currentVote();
+  if(!v || v.archived) return null;
+  var st = voteStatusOf(v);
+  if(st === "cancelled") return null;
+  if(st === "closed" && v.resultsHidden) return null;
+  return v;
+}
+function voteTabOn(){ return !!voteTabRound(); }
+/* Either half is reason enough for the tab. */
+function nvTabOn(){ return nomTabOn() || voteTabOn(); }
+
 /* The nominated books, as published: ids, counts and the organiser flag. One
    card per book however it got there -- a book both nominated by members and
    added by the organiser is one book. */
@@ -6922,23 +6951,38 @@ function nominatedRecs(){
   nomList(r).forEach(function(x){ want[String(x.id)] = 1; });
   return approvedRecs().filter(function(b){ return want[String(b.id)]; });
 }
-function renderShortlist(){
-  var host = $("shortGrid"); if(!host) return;
-  /* Contenders, in the order that makes them contenders: most endorsed
-     first, and titles settling a tie. It used to follow whatever the shelf's
-     Order dropdown was set to, which meant picking "A-Z by title" quietly
-     turned the shortlist into something other than a ranking. */
-  var list = shortlistRecs().slice().sort(function(a, b){
+/* The covers above the ballot. They are the books actually standing -- the
+   vote's own candidate list -- rather than everything carrying the shortlist
+   flag, which is what the old Shortlist tab drew and could drift from the
+   ballot the moment the organiser shortlisted something new mid-vote.
+
+   In the order that makes them contenders: most endorsed first, and titles
+   settling a tie. It never followed the shelf's Order dropdown, which would
+   have let "A-Z by title" quietly turn a ranking into an alphabet. */
+function voteCandidateRecs(){
+  var v = voteTabRound();
+  if(!v) return [];
+  return (v.candidates || []).map(function(c){ return recById(c.id); }).filter(Boolean);
+}
+function renderVoteGrid(){
+  var host = $("voteGrid"); if(!host) return;
+  var list = voteCandidateRecs().slice().sort(function(a, b){
     return (recScore(b) - recScore(a)) || byTitle(a, b);
   });
-  host.innerHTML = list.length
-    ? list.map(recCardHTML).join("")
-    : '<p class="empty">Nothing shortlisted yet. The organiser marks contenders under Organiser tools → Recommendations.</p>';
+  host.innerHTML = list.map(recCardHTML).join("");
+}
+/* Which half of the tab is speaking. They are mutually exclusive in practice
+   -- launching a vote is what takes the nominations half away -- but each
+   half answers for itself, so neither can strand the other. */
+function renderNomPanel(){
+  var noms = $("nomsBlock"), vote = $("voteBlock");
+  if(noms) noms.hidden = !nomTabOn();
+  if(vote) vote.hidden = !voteTabOn();
 }
 function renderRecs(){
   renderNomTabVisibility();
   renderRecFilters(); renderRecGrid(); renderNomHead(); renderNomGrid();
-  renderShortlist(); renderVote(); renderVoteCta();
+  renderNomPanel(); renderVoteGrid(); renderVote(); renderVoteCta();
 }
 
 /* ---------- render: badges ---------- */
@@ -9557,9 +9601,15 @@ var TOUR_STEPS = [
   { id:"endorse", tiers:"OM", sel:"#recGrid .vote", card:true, title:"Endorse, or don’t",
     text:"Plus if you’d read it, minus if it’s not for you. One each per book, and you can change your mind." },
   { id:"nominate", tiers:"M", sel:".endorse--nom", open:"book", card:true, title:"Nominate one book",
-    text:"When a round is open you put one book forward. Change it or take it back until it closes." },
-  { id:"vote", tiers:"M", sel:"#voteBox", card:true, title:"Voting",
-    text:"Rate every shortlisted book 1–10. Nobody sees your ballot, and a tie goes to a runoff." },
+    text:"When a round is open you put one book forward. Change it or take it back until it closes.",
+    howText:"When a nominations round is open you put one book forward, from its cover anywhere on " +
+      "the site. The Nominations & Voting tab collects what has been nominated and the counts so " +
+      "far. Change it or take it back until the round closes." },
+  { id:"vote", tiers:"M", sel:"#voteBox", open:"noms", card:true, title:"Voting",
+    text:"Rate every book on the ballot 1–10. Nobody sees your ballot, and a tie goes to a runoff.",
+    howText:"When a vote is running, the Nominations & Voting tab holds it: the books standing, " +
+      "and a row to rate each one 1–10. Nobody sees your ballot, a tie goes to a runoff, and the " +
+      "results appear on that same tab once it closes." },
   { id:"suggest", tiers:"OM", sel:"#suggestForm", open:"suggest", prac:"suggest",
     psel:"#tourPracSuggest", card:true, title:"Put a book forward",
     text:"Anyone with an account can suggest one. An organiser reads it and publishes the ones the club wants." },
@@ -9640,8 +9690,20 @@ function tourOpen(what){
     openBookDetail(r, "rec");
     return function(){ closeScrim("bookScrim"); };
   }
+  /* The ballot lives in a tab, and a tab that is not chosen is hidden -- so
+     the step opens it, the same way the suggest steps open theirs. */
+  if(what === "noms"){
+    var ng = ["recs", "nominations", "suggest"];
+    if(!nvTabOn()) return null;
+    var nWas = ng.filter(function(k){
+      var b = $("tab-" + k);
+      return b && b.getAttribute("aria-selected") === "true";
+    })[0] || "recs";
+    tabShow(ng, "tab-", "nominations");
+    return function(){ tabShow(ng, "tab-", nWas); };
+  }
   if(what === "suggest"){
-    var group = ["recs", "nominations", "short", "suggest"];
+    var group = ["recs", "nominations", "suggest"];
     var was = group.filter(function(k){
       var b = $("tab-" + k);
       return b && b.getAttribute("aria-selected") === "true";
@@ -11380,8 +11442,8 @@ function voteClosedDetail(v){
       '<div class="field" style="margin-top:12px"><label>Results on the site</label>' +
         '<p class="hint" style="margin:0 0 8px">' +
           (v.resultsHidden
-            ? "Hidden. The shortlist tab shows nothing, and the averages are out of the public file."
-            : "Shown on the shortlist tab, averages and all.") + "</p>" +
+            ? "Hidden. The Nominations & Voting tab shows nothing, and the averages are out of the public file."
+            : "Shown on the Nominations & Voting tab, averages and all.") + "</p>" +
         '<button class="btn btn--sm ' + (v.resultsHidden ? "btn--surf" : "btn--ghost") +
           '" type="button" data-voteres="' + esc(v.id) + '" data-reshide="' +
           (v.resultsHidden ? "0" : "1") + '">' +
@@ -11390,7 +11452,7 @@ function voteClosedDetail(v){
         ? '<div class="ballot__rows">' + (v.totals || voteResultsSeen[v.id].totals).map(function(r){
             var c = voteCandidate(v, r.id) || { title: r.title, author: "" };
             /* The average, because the average is what decides it -- and
-               because the shortlist tab used to be the only place it was
+               because the public tab used to be the only place it was
                shown, so taking that panel away would have taken the number
                with it. The count of raters goes beside it, since an 8.5
                from two people and an 8.5 from seven are not the same claim. */
@@ -11474,18 +11536,20 @@ function nomClosedDetail(r, withActions){
               "</div>"
             : "")
         : '<p class="empty">Nobody put a book forward.</p>') +
-      '<div class="field" style="margin-top:14px"><label>The Nominations tab</label>' +
+      '<div class="field" style="margin-top:14px"><label>Nominations on the site</label>' +
         '<p class="hint" style="margin:0 0 8px">' +
           (r.nomTabHidden
-            ? "Hidden. Members can\u2019t see the nominations."
+            ? "Hidden. Members can\u2019t see the nominations on the Nominations & Voting tab."
             : nomSupersededByVote(r)
-              ? "Gone already, because a vote has been launched \u2014 the Shortlist tab shows the candidates now."
+              ? "Gone already, because a vote has been launched \u2014 the same tab shows the candidates now."
               : "Members can see the nominations and their counts.") + "</p>" +
         (nomSupersededByVote(r) ? ""
           : '<button class="btn btn--sm ' + (r.nomTabHidden ? "btn--surf" : "btn--ghost") +
             '" type="button" data-nomtab="' + esc(r.id) + '" data-nomtabhide="' +
             (r.nomTabHidden ? "0" : "1") + '">' +
-            (r.nomTabHidden ? "Show it again" : "Hide Nominations tab") + "</button>") +
+            /* The tab itself can be carrying a vote, so this hides the
+                nominations half of it rather than the tab. */
+            (r.nomTabHidden ? "Show them again" : "Hide the nominations") + "</button>") +
       "</div>" +
       /* Who did not get to it, and then the way to give them longer. In
          that order, because the list is what the decision is made on. */
@@ -13052,7 +13116,7 @@ document.addEventListener("click", async function(e){
     return;
   }
   if(t.closest("#nomBrowseAll")){
-    tabShow(["recs","nominations","short","suggest"], "tab-", "recs");
+    tabShow(["recs","nominations","suggest"], "tab-", "recs");
     var gAll = $("recGrid"); if(gAll) gAll.scrollIntoView({ block: "start" });
     return;
   }
@@ -13138,7 +13202,7 @@ document.addEventListener("click", async function(e){
       }
     }
     say(rres.hidden ? "Results are off the site and out of the public file."
-                    : "Results are back on the shortlist tab.", "ok");
+                    : "Results are back on the Nominations & Voting tab.", "ok");
     renderAll(); renderAdmin();
     return;
   }
@@ -14604,7 +14668,7 @@ document.addEventListener("change", async function(e){
 /* ---------- tabs ---------- */
 /* Lifted out of the click handler so something other than a click can choose
    a tab — the club's name, putting the page back the way it starts. */
-var TAB_GROUPS = [ [["recs","nominations","short","suggest"], "tab-"], [["tree","time"], "tab-"] ];
+var TAB_GROUPS = [ [["recs","nominations","suggest"], "tab-"], [["tree","time"], "tab-"] ];
 function tabShow(ids, prefix, k){
   ids.forEach(function(j){
     var on = j === k;
@@ -14624,7 +14688,9 @@ function tabShow(ids, prefix, k){
     if($("nomGrid")) renderNomGrid();
   }
   if(k === "nominations"){
+    renderNomPanel();
     renderNomHead();
+    renderVoteGrid();
     nomRefresh(true);      /* fresh numbers the moment the tab opens */
     nomPollOn();
   }else{
@@ -16292,13 +16358,15 @@ function devAsSetup(){
   });
 }
 
-/* #recs-shortlist opens the Recommendations section on the shortlist tab and
-   puts the ballot in view. The landing section is one big link to it. */
+/* #recs-nominations opens the Recommendations section on the Nominations &
+   Voting tab and puts whichever half is live in view -- the nominations grid,
+   or the ballot. The landing banner is one big link to it, and
+   #recs-shortlist, the hash voting used to answer to, is an alias for it. */
 function voteJumpIfAsked(){
   /* #recs is a real section id, so the browser scrolls there by itself and
      scroll-margin-top keeps it clear of the sticky bar. All this adds is the
-     right tab: if the shortlist is showing, the grid the nominations banner
-     points at is hidden.
+     right tab: whatever the banner points at is in a panel that is hidden
+     until its tab is the chosen one.
 
      It deliberately does NOT scrollIntoView. #recs is the menu's own
      Recommendations link and has been since long before nominations, and
@@ -16306,14 +16374,21 @@ function voteJumpIfAsked(){
      whatever the reader was doing — the author picker's Confirm button shifted
      27px between one pick and the next, which is the exact misclick the
      okcheck, okbook and authok suites exist to catch. They caught it. */
-  if(location.hash === "#recs-nominations"){
+  /* #recs-shortlist is where voting used to live, and it is in old emails
+     and old Discord messages. It is kept as an alias for the tab that holds
+     the ballot now, so those links still land on it. */
+  if(location.hash === "#recs-nominations" || location.hash === "#recs-shortlist"){
+    var wasShort = location.hash === "#recs-shortlist";
     /* Sent to the Recommendations tab rather than an empty one: the tab only
-       exists while there is a round worth looking at. */
-    var want = nomTabOn() ? "nominations" : "recs";
-    tabShow(["recs","nominations","short","suggest"], "tab-", want);
+       exists while there is a round or a vote worth looking at. */
+    var want = nvTabOn() ? "nominations" : "recs";
+    tabShow(["recs","nominations","suggest"], "tab-", want);
     setTimeout(function(){
-      var h = $(want === "nominations" ? "panel-nominations" : "recGrid") || $("recs");
-      if(h) h.scrollIntoView({ block: "start" });
+      /* The old link pointed at the ballot, so it still arrives there when
+         there is one; otherwise at the top of whichever tab answered. */
+      var h = want !== "nominations" ? ($("recGrid") || $("recs"))
+        : ((wasShort && $("recs-vote")) || $("panel-nominations") || $("recs"));
+      if(h) h.scrollIntoView({ block: "start", behavior: wasShort ? "smooth" : "auto" });
     }, 120);
     return;
   }
@@ -16322,13 +16397,6 @@ function voteJumpIfAsked(){
     if(rt) rt.click();
     return;
   }
-  if(location.hash !== "#recs-shortlist") return;
-  var tab = $("tab-short");
-  if(tab) tab.click();
-  setTimeout(function(){
-    var h = $("recs-vote") || $("panel-short");
-    if(h) h.scrollIntoView({ block: "start", behavior: "smooth" });
-  }, 120);
 }
 window.addEventListener("hashchange", voteJumpIfAsked);
 

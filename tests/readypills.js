@@ -89,8 +89,22 @@ function liveMeetings(truth) {
      Real members where there are enough of them, each given a name long
      enough to make the column work, plus one deliberately long one. */
   const LONG = 'Bartholomewinnifred';
+  /* The card only draws a meeting that is still to come, and the published
+     state's meetings age past that. Each run moves the live book's meetings
+     into the next few weeks, so the suite says the same thing in January as
+     it did the day it was written. */
+  function futureMeetings(st) {
+    const live = st.books.filter(b => b.status === 'current').map(b => b.id);
+    let i = 0;
+    st.meetings.forEach(m => {
+      if (live.indexOf(m.bookId) === -1) return;
+      m.date = new Date(Date.now() + (7 + 7 * i++) * 86400000).toISOString().slice(0, 10);
+    });
+  }
+
   function withReady(n, names) {
     truth = JSON.parse(JSON.stringify(base));
+    futureMeetings(truth);
     const mem = truth.members;
     /* enough bodies to mark ready: clone the real ones if the club is small */
     while (mem.length < n) {
@@ -144,7 +158,9 @@ function liveMeetings(truth) {
     !!col && col.inks.every((ink, i) => ink && ink !== col.colours[i]));
   check('they stack one per line, right-aligned',
     col && { dir: col.dir, align: col.align, ys: col.rects.map(r => r.y) },
-    !!col && col.rects.length === 3 && col.dir === 'column' && col.align === 'flex-end' &&
+    /* Newer Chromium reports flex-end as flow-end; both mean the same here. */
+    !!col && col.rects.length === 3 && col.dir === 'column' &&
+    /^(flex|flow)-end$/.test(col.align) &&
     col.rects[0].y < col.rects[1].y && col.rects[1].y < col.rects[2].y);
   const rights = col ? col.rects.map(r => Math.round(r.x + r.w)) : [];
   check('their right edges line up', rights,

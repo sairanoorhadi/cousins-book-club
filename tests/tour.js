@@ -208,8 +208,16 @@ const WANT = (fs.readFileSync(path.join(ROOT, 'dev', 'index.html'), 'utf8')
     !!seen['Discussion points'] && seen['Discussion points'].practice === true);
   check('I’m ready shows one', seen['I’m ready'],
     !!seen['I’m ready'] && seen['I’m ready'].practice === true);
-  check('voting is a card instead', seen['Voting'],
-    !!seen['Voting'] && seen['Voting'].card === true);
+  /* The ballot moved onto the Nominations & Voting tab and the step opens
+     that tab, so it points at the real thing whenever there is one standing:
+     a vote scheduled, open, or closed with its results still up. With none,
+     there is nothing to point at and the step is a card. Read off the served
+     state rather than assumed, because the club's own file moves on. */
+  const liveVote = (truth.votes || []).filter(v => (v.type || 'vote') === 'vote')
+    .filter(v => !v.cancelledAt && !v.archived && !v.test && !v.resultsHidden).slice(-1)[0];
+  check('voting points at the ballot when there is one',
+    { card: seen['Voting'] && seen['Voting'].card, live: !!liveVote },
+    !!seen['Voting'] && seen['Voting'].card === !liveVote);
   check('  and so is the profile', seen['Your profile'],
     !!seen['Your profile'] && seen['Your profile'].card === true);
   check('no practice copy is left behind', await p.evaluate(() =>

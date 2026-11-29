@@ -20,7 +20,7 @@
    app — and every confusing hour spent on this script has come from that gap.
    Compare scriptVersion() in the editor against what the /exec URL reports in
    a browser; if they differ, the deployment is stale. */
-var SCRIPT_VERSION = '2026-10-29a';
+var SCRIPT_VERSION = '2026-11-29a';
 
 var REPO_OWNER  = 'sairanoorhadi';
 var REPO_NAME   = 'cousins-book-club';
@@ -285,8 +285,8 @@ function voteTally(payload) {
 
 /* ---------------------------------------------- hiding a result
 
-   The shortlist tab shows a closed vote's results until the organiser is
-   done with them. "Done" has to mean gone from data/state.json too, not just
+   The Nominations & Voting tab shows a closed vote's results until the
+   organiser is done with them. "Done" has to mean gone from data/state.json too, not just
    undrawn: the file is public, and a result nobody is shown but anybody can
    read is not hidden.
 
@@ -479,9 +479,11 @@ function voteEastern(iso) {
   return Utilities.formatDate(d, VOTE_TZ, "EEEE d MMMM 'at' h:mm a z");
 }
 /* The same deep link the landing banner uses, so the email and the site
-   agree about where voting happens. */
+   agree about where voting happens. Voting moved onto the Nominations &
+   Voting tab; the old #recs-shortlist hash is still answered by the page as
+   an alias, so emails sent before this change still land in the right place. */
 function voteLink() {
-  return 'https://' + REPO_OWNER + '.github.io/' + REPO_NAME + '/#recs-shortlist';
+  return 'https://' + REPO_OWNER + '.github.io/' + REPO_NAME + '/#recs-nominations';
 }
 /* Nominations happen on the recommendations grid, so the email points there. */
 function nomLink() {
