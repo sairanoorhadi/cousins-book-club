@@ -1,5 +1,5 @@
 {
-  "rev": 1812,
+  "rev": 1813,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1671,6 +1671,14 @@
         {
           "id": "disc-1c1ff0b2-4bd",
           "text": "Ask if we can move the last meeting online. I have a Jamaat event",
+          "by": "",
+          "byIds": [
+            "mb-saira"
+          ]
+        },
+        {
+          "id": "disc-14cda416-5d2",
+          "text": "Nominations for the next book are openm",
           "by": "",
           "byIds": [
             "mb-saira"
