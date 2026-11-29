@@ -1,5 +1,5 @@
 {
-  "rev": 1798,
+  "rev": 1799,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1556,6 +1556,17 @@
         {
           "id": "pred-50434275-337",
           "text": "El is going to be betrayed in some form or another. As bait so other can make it out of graduation. This could also be out of the goodness of her heart",
+          "by": "",
+          "byIds": [
+            "mb-saira",
+            "mb-munn9nj7dj0fl",
+            "mb-mv75yt4orjyed",
+            "mb-mtcdg54c8cyyc"
+          ]
+        },
+        {
+          "id": "pred-948b6c5e-492",
+          "text": "Orion is hiding something big",
           "by": "",
           "byIds": [
             "mb-saira",
