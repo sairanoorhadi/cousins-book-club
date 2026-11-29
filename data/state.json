@@ -1,5 +1,5 @@
 {
-  "rev": 1800,
+  "rev": 1801,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1504,7 +1504,8 @@
           "by": "",
           "byIds": [
             "mb-mt3zx2lgcj3x8"
-          ]
+          ],
+          "carried": true
         }
       ],
       "points": [
@@ -1584,6 +1585,14 @@
             "mb-saira",
             "mb-mt3zx2lgcj3x8",
             "mb-mv75yt4orjyed"
+          ]
+        },
+        {
+          "id": "pred-08c3e678-d5e",
+          "text": "Orion and El are going be enemies to lovers",
+          "by": "",
+          "byIds": [
+            "mb-mt3zx2lgcj3x8"
           ]
         }
       ],
