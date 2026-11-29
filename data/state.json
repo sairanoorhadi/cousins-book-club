@@ -1,5 +1,5 @@
 {
-  "rev": 1804,
+  "rev": 1805,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1619,6 +1619,16 @@
         {
           "id": "disc-cd233e0d-fc0",
           "text": "El's mom is crazy powerful so why is she not part of an enclave?",
+          "by": "",
+          "byIds": [
+            "mb-saira",
+            "mb-munn9nj7dj0fl",
+            "mb-mtcdg54c8cyyc"
+          ]
+        },
+        {
+          "id": "disc-e3bd3a83-6fb",
+          "text": "If El is a combination of 2 very powerful Wizards, why does sshe give off a bad vibe?",
           "by": "",
           "byIds": [
             "mb-saira",
