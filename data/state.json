@@ -1,5 +1,5 @@
 {
-  "rev": 1803,
+  "rev": 1804,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1609,6 +1609,16 @@
         {
           "id": "disc-c57eda83-da3",
           "text": "Does Orion like the idea of him and El together?",
+          "by": "",
+          "byIds": [
+            "mb-saira",
+            "mb-munn9nj7dj0fl",
+            "mb-mtcdg54c8cyyc"
+          ]
+        },
+        {
+          "id": "disc-cd233e0d-fc0",
+          "text": "El's mom is crazy powerful so why is she not part of an enclave?",
           "by": "",
           "byIds": [
             "mb-saira",
