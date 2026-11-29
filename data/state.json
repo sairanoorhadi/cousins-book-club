@@ -1,5 +1,5 @@
 {
-  "rev": 1801,
+  "rev": 1802,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1596,7 +1596,17 @@
           ]
         }
       ],
-      "points": [],
+      "points": [
+        {
+          "id": "disc-950fd111-c2a",
+          "text": "We have an unreliable narrator",
+          "by": "",
+          "byIds": [
+            "mb-saira",
+            "mb-munn9nj7dj0fl"
+          ]
+        }
+      ],
       "ready": [
         "mb-saira",
         "mb-mtcdg54c8cyyc",
