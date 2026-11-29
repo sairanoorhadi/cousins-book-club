@@ -1,5 +1,5 @@
 {
-  "rev": 1813,
+  "rev": 1814,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3409,7 +3409,13 @@
       "cancelledAt": null,
       "closedAt": null,
       "turnout": 0,
-      "nominated": [],
+      "nominated": [
+        {
+          "id": "suggest-629c3849-033",
+          "n": 0,
+          "org": true
+        }
+      ],
       "totals": null,
       "winner": null,
       "tied": null,
