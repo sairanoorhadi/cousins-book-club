@@ -1,5 +1,5 @@
 {
-  "rev": 1805,
+  "rev": 1806,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1629,6 +1629,16 @@
         {
           "id": "disc-e3bd3a83-6fb",
           "text": "If El is a combination of 2 very powerful Wizards, why does sshe give off a bad vibe?",
+          "by": "",
+          "byIds": [
+            "mb-saira",
+            "mb-munn9nj7dj0fl",
+            "mb-mtcdg54c8cyyc"
+          ]
+        },
+        {
+          "id": "disc-7a22892a-059",
+          "text": "El's realization that she is very powerful and has the capability to fulfil her great grandmother prophecy is what sends her into this state is despair",
           "by": "",
           "byIds": [
             "mb-saira",
