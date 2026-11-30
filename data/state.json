@@ -1,5 +1,5 @@
 {
-  "rev": 1820,
+  "rev": 1821,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -224,21 +224,6 @@
       "email": "",
       "notifyRef": "sub-94a26144-74f",
       "emailHint": "m••••@gmail.com",
-      "notify": [
-        "*"
-      ],
-      "fable": "",
-      "goodreads": "",
-      "hue": ""
-    },
-    {
-      "id": "mb-mvigvee4wre17",
-      "name": "Aroush",
-      "joined": "2026-10-21",
-      "avatar": "",
-      "email": "",
-      "notifyRef": "sub-6840946d-9ce",
-      "emailHint": "a••••@gmail.com",
       "notify": [
         "*"
       ],
