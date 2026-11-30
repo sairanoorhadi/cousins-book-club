@@ -1,5 +1,5 @@
 {
-  "rev": 1842,
+  "rev": 1843,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1651,7 +1651,18 @@
       "done": false,
       "summary": "",
       "photos": [],
-      "predictions": [],
+      "predictions": [
+        {
+          "id": "pred-4f30e882-fd7",
+          "text": "El is going to have a big sacrificial/selfless moment",
+          "by": "",
+          "byIds": [
+            "mb-saira",
+            "mb-mtcdg54c8cyyc",
+            "mb-mv75yt4orjyed"
+          ]
+        }
+      ],
       "points": [],
       "ready": [
         "mb-saira",
