@@ -1,5 +1,5 @@
 {
-  "rev": 1845,
+  "rev": 1846,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1560,7 +1560,8 @@
             "mb-munn9nj7dj0fl",
             "mb-mv75yt4orjyed",
             "mb-mtcdg54c8cyyc"
-          ]
+          ],
+          "carried": true
         },
         {
           "id": "pred-a16ca30b-2f9",
@@ -1660,6 +1661,17 @@
             "mb-saira",
             "mb-mtcdg54c8cyyc",
             "mb-mv75yt4orjyed"
+          ]
+        },
+        {
+          "id": "pred-7c23abbc-a59",
+          "text": "Orion is hiding something big",
+          "by": "",
+          "byIds": [
+            "mb-saira",
+            "mb-munn9nj7dj0fl",
+            "mb-mv75yt4orjyed",
+            "mb-mtcdg54c8cyyc"
           ]
         }
       ],
