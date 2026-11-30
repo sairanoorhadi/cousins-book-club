@@ -1,5 +1,5 @@
 {
-  "rev": 1841,
+  "rev": 1842,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1652,16 +1652,7 @@
       "summary": "",
       "photos": [],
       "predictions": [],
-      "points": [
-        {
-          "id": "disc-1c1ff0b2-4bd",
-          "text": "Ask if we can move the last meeting online. I have a Jamaat event",
-          "by": "",
-          "byIds": [
-            "mb-saira"
-          ]
-        }
-      ],
+      "points": [],
       "ready": [
         "mb-saira",
         "mb-mv75yt4orjyed"
