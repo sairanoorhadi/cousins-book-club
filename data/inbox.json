@@ -2245,6 +2245,20 @@
         "deletedBy": "Saira",
         "deletedByType": "member"
       }
+    },
+    {
+      "id": "notedelete-41308ec5-ae3",
+      "kind": "notedelete",
+      "at": "2026-11-30T00:45:48.304Z",
+      "handled": true,
+      "payload": {
+        "meetingId": "mt-mvvo1zpp6jcz9",
+        "field": "disc",
+        "text": "Nominations for the next book are openm",
+        "by": "",
+        "deletedBy": "Saira",
+        "deletedByType": "member"
+      }
     }
   ]
 }
