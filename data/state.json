@@ -1,5 +1,5 @@
 {
-  "rev": 1851,
+  "rev": 1852,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3472,13 +3472,8 @@
       "closesAt": "2026-12-06T23:00:00.000Z",
       "cancelledAt": null,
       "closedAt": null,
-      "turnout": 3,
+      "turnout": 2,
       "nominated": [
-        {
-          "id": "suggest-b8ecd213-ef9",
-          "n": 1,
-          "org": false
-        },
         {
           "id": "suggest-629c3849-033",
           "n": 1,
