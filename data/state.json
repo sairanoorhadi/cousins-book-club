@@ -1,5 +1,5 @@
 {
-  "rev": 1847,
+  "rev": 1848,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1686,7 +1686,16 @@
           ]
         }
       ],
-      "points": [],
+      "points": [
+        {
+          "id": "disc-3e59aa68-cf7",
+          "text": "They fixed the whole but they have essentially doomed the seniors and their graduating class if they keep up the heroics. What will they do next year?",
+          "by": "",
+          "byIds": [
+            "mb-saira"
+          ]
+        }
+      ],
       "ready": [
         "mb-saira",
         "mb-mv75yt4orjyed"
