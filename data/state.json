@@ -1,5 +1,5 @@
 {
-  "rev": 1850,
+  "rev": 1851,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3072,6 +3072,42 @@
       ],
       "tropes": [],
       "level": "Ages 13+"
+    },
+    {
+      "id": "suggest-6e17f95f-fa2",
+      "title": "The Picture of Dorian Gray",
+      "author": "Oscar Wilde",
+      "pages": 127,
+      "ageMin": 14,
+      "ageMax": 18,
+      "by": "Zainab",
+      "byId": "mb-mtcdg54c8cyyc",
+      "status": "approved",
+      "at": "2026-11-30",
+      "endorsements": [],
+      "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTEbIwJH-yUFrV0UopY5jy0_rGeJaY2FKoKaJFZmGsopw&s=10",
+      "blurb": "*The Picture of Dorian Gray* (1890) opens in a London studio, where the painter Basil Hallward finishes a portrait of a young man whose beauty has become his obsession. Basil's friend Lord Henry Wotton meets the sitter, Dorian, and fills his head with talk of pleasure and the brevity of youth. Looking at the finished canvas, Dorian wishes aloud that the painting could age in his place. Wilde spends the rest of the novel taking that wish seriously.",
+      "summarySource": "ai",
+      "shortlist": false,
+      "reviews": [],
+      "dislikes": [],
+      "ratings": [
+        {
+          "score": 4,
+          "source": ""
+        }
+      ],
+      "genres": [
+        "English language",
+        "Gothic",
+        "Horror",
+        "psychological"
+      ],
+      "subgenres": [],
+      "tropes": [
+        "Corrupted innocence"
+      ],
+      "level": "Ages 14-18"
     }
   ],
   "inbox": [
@@ -3230,7 +3266,8 @@
     "endorse-2ac8c096-d2c",
     "join-97e12eef-92b",
     "suggest-629c3849-033",
-    "join-891b3911-d27"
+    "join-891b3911-d27",
+    "suggest-6e17f95f-fa2"
   ],
   "vocab": {
     "genre": {
