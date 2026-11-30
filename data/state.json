@@ -1,5 +1,5 @@
 {
-  "rev": 1839,
+  "rev": 1840,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1664,14 +1664,6 @@
         {
           "id": "disc-14cda416-5d2",
           "text": "Nominations for the next book are openm",
-          "by": "",
-          "byIds": [
-            "mb-saira"
-          ]
-        },
-        {
-          "id": "disc-1028948c-883",
-          "text": "Ask if Jr. Club is needed",
           "by": "",
           "byIds": [
             "mb-saira"
