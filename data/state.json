@@ -1,5 +1,5 @@
 {
-  "rev": 1849,
+  "rev": 1850,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -199,7 +199,14 @@
       ],
       "fable": "",
       "goodreads": "",
-      "hue": "#ff94f0"
+      "hue": "#ff94f0",
+      "genres": [
+        "Mystery",
+        "Fantasy",
+        "Fantasy"
+      ],
+      "top5": [],
+      "notifyRecs": false
     },
     {
       "id": "mb-munn9nj7dj0fl",
