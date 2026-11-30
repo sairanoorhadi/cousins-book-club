@@ -1,5 +1,5 @@
 {
-  "rev": 1848,
+  "rev": 1849,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1690,6 +1690,14 @@
         {
           "id": "disc-3e59aa68-cf7",
           "text": "They fixed the whole but they have essentially doomed the seniors and their graduating class if they keep up the heroics. What will they do next year?",
+          "by": "",
+          "byIds": [
+            "mb-saira"
+          ]
+        },
+        {
+          "id": "disc-fc9e8e0c-8e8",
+          "text": "What is the author trying to say about balance. Are they for or against enclaves. Because the thing about balance in the school is that some people have to die for things to not get really really bad and really challenging for others. Essentially a death trap for others. But then clearly, from El's perspective, we know that enclaves just make things unfair for everyone else. Is it unfair when you",
           "by": "",
           "byIds": [
             "mb-saira"
