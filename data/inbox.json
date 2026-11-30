@@ -2259,6 +2259,20 @@
         "deletedBy": "Saira",
         "deletedByType": "member"
       }
+    },
+    {
+      "id": "notedelete-a7d7add9-30c",
+      "kind": "notedelete",
+      "at": "2026-11-30T00:45:57.460Z",
+      "handled": true,
+      "payload": {
+        "meetingId": "mt-mvvo1zpp6jcz9",
+        "field": "disc",
+        "text": "Ask if we can move the last meeting online. I have a Jamaat event",
+        "by": "",
+        "deletedBy": "Saira",
+        "deletedByType": "member"
+      }
     }
   ]
 }
