@@ -1,5 +1,5 @@
 {
-  "rev": 1856,
+  "rev": 1857,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -509,7 +509,15 @@
       "started": "2026-11-01",
       "finished": "",
       "progressPage": 0,
-      "members": [],
+      "members": [
+        "mb-saira",
+        "mb-mt3zx2lgcj3x8",
+        "mb-mtaiuu788is5a",
+        "mb-mtcdg54c8cyyc",
+        "mb-munn9nj7dj0fl",
+        "mb-mv75yt4orjyed",
+        "mb-mvigwe1tpr4cx"
+      ],
       "review": {
         "rating": 0,
         "community": 3.9,
@@ -3048,7 +3056,12 @@
       "byId": "mb-saira",
       "status": "approved",
       "at": "2026-11-01",
-      "endorsements": [],
+      "endorsements": [
+        {
+          "name": "Mariam",
+          "at": "2026-11-30T00:07:56.371Z"
+        }
+      ],
       "cover": "https://www.indigo.ca/cdn/shop/files/1_9ddb9b99-17d7-41b5-82b1-dc4fbe0a2c56.jpg?v=1757328053",
       "blurb": "A budding dark sorceress determined not to use her formidable powers uncovers yet more secrets about the workings of her world in the stunning sequel to A Deadly Education, the start of Naomi Novik’s groundbreaking crossover series.\n\nAt the Scholomance, El, Orion, and the other students are faced with their final year—and the looming specter of graduation, a deadly ritual that leaves few students alive in its wake. El is determined that her chosen group will survive, but it is a prospect that is looking harder by the day as the savagery of the school ramps up. Until El realizes that sometimes winning the game means throwing out all the rules . . .",
       "summarySource": "fetched",
