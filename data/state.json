@@ -1,5 +1,5 @@
 {
-  "rev": 1866,
+  "rev": 1867,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1722,8 +1722,8 @@
       "bookId": "suggest-fddd8ae2-833",
       "kind": "meeting",
       "date": "2026-12-06",
-      "time": "17:00",
-      "place": "Ferdinand",
+      "time": "18:00",
+      "place": "Online - Discord",
       "chapters": "12-13",
       "pages": "65",
       "done": false,
