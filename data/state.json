@@ -1,5 +1,5 @@
 {
-  "rev": 1863,
+  "rev": 1864,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -231,21 +231,6 @@
       "email": "",
       "notifyRef": "sub-94a26144-74f",
       "emailHint": "m••••@gmail.com",
-      "notify": [
-        "*"
-      ],
-      "fable": "",
-      "goodreads": "",
-      "hue": ""
-    },
-    {
-      "id": "mb-mvigwe1tpr4cx",
-      "name": "Zainah",
-      "joined": "2026-10-21",
-      "avatar": "",
-      "email": "",
-      "notifyRef": "sub-778e8b2b-c31",
-      "emailHint": "z••••@gmail.com",
       "notify": [
         "*"
       ],
