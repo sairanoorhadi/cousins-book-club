@@ -1,5 +1,5 @@
 {
-  "rev": 1344,
+  "rev": 1345,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -2369,19 +2369,22 @@
           "id": "rc-thief",
           "title": "The Book Thief",
           "author": "Markus Zusak",
-          "cover": ""
+          "cover": "",
+          "pair": "split"
         },
         {
           "id": "rc-1984",
           "title": "1984",
           "author": "George Orwell",
-          "cover": ""
+          "cover": "",
+          "pair": "together"
         },
         {
           "id": "rc-kite",
           "title": "The Kite Runner",
           "author": "Khaled Hosseini",
-          "cover": ""
+          "cover": "",
+          "pair": "split"
         }
       ],
       "opensAt": "2026-10-28T14:00:00.000Z",
@@ -2396,6 +2399,52 @@
       "parent": "nt-noms",
       "at": "2026-10-20T01:30:00.000Z",
       "seededForChecking": "The companion vote. cancelledAt set = cancelled, so the Nominations tab STAYS. Set cancelledAt to null and it becomes a scheduled vote, which HIDES the tab."
+    },
+    {
+      "id": "nt-pair",
+      "type": "nomination",
+      "kind": "nominate",
+      "candidates": [],
+      "opensAt": "2026-11-29T12:00:00.000Z",
+      "closesAt": "2026-12-06T12:00:00.000Z",
+      "cancelledAt": null,
+      "closedAt": null,
+      "turnout": 7,
+      "nominated": [
+        {
+          "id": "rc-thief",
+          "n": 3,
+          "org": false,
+          "pair": "split"
+        },
+        {
+          "id": "rc-1984",
+          "n": 2,
+          "org": false,
+          "pair": "together"
+        },
+        {
+          "id": "rc-kite",
+          "n": 1,
+          "org": false
+        },
+        {
+          "id": "rc-mockingbird",
+          "n": 1,
+          "org": false
+        },
+        {
+          "id": "rc-elevator",
+          "n": 0,
+          "org": true
+        }
+      ],
+      "totals": null,
+      "winner": null,
+      "tied": null,
+      "parent": null,
+      "at": "2026-11-29T12:00:00.000Z",
+      "seededForChecking": true
     }
   ]
 }

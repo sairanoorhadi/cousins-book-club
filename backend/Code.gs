@@ -20,7 +20,7 @@
    app — and every confusing hour spent on this script has come from that gap.
    Compare scriptVersion() in the editor against what the /exec URL reports in
    a browser; if they differ, the deployment is stale. */
-var SCRIPT_VERSION = '2026-11-29a';
+var SCRIPT_VERSION = '2026-12-01a';
 
 var REPO_OWNER  = 'sairanoorhadi';
 var REPO_NAME   = 'cousins-book-club';
@@ -1094,7 +1094,21 @@ function nomsRead(id) {
   if (!rec || typeof rec !== 'object') rec = {};
   if (!rec.members || typeof rec.members !== 'object') rec.members = {};
   if (!Array.isArray(rec.organiser)) rec.organiser = [];
+  /* Split or Together, per book, set by the organiser. It lives here rather
+     than on the published entry because nomCounts() rebuilds that array from
+     scratch on every change -- a tag written straight into state.json would
+     survive until the next nomination and then vanish without a trace. Kept
+     by book id, so a book withdrawn and put forward again comes back with
+     what it was last called, which the organiser can then change. */
+  if (!rec.tags || typeof rec.tags !== 'object') rec.tags = {};
   return rec;
+}
+/* The only two it may be. Anything else, including the empty string, means
+   not set -- and not set is stored as absent rather than as a value. */
+var NOM_PAIRS = ['split', 'together'];
+function nomPairClean(v) {
+  v = String(v == null ? '' : v).toLowerCase().trim();
+  return NOM_PAIRS.indexOf(v) === -1 ? '' : v;
 }
 function nomsWrite(id, rec) {
   PropertiesService.getScriptProperties().setProperty(nomKeyFor(id), JSON.stringify(rec));
@@ -1121,7 +1135,17 @@ function nomCounts(rec) {
     if (!byRec[rid]) { byRec[rid] = { id: rid, n: 0, org: true }; order.push(rid); }
     else byRec[rid].org = true;
   });
-  return order.map(function (rid) { return byRec[rid]; });
+  /* The tag rides out with the entry it belongs to, so everything that
+     already reads the published list gets it without asking for it. Absent
+     when not set: an entry with no `pair` and an entry with pair:'' would
+     mean the same thing, and one of them is a field to get wrong. */
+  var tags = rec.tags || {};
+  return order.map(function (rid) {
+    var row = byRec[rid];
+    var pair = nomPairClean(tags[rid]);
+    if (pair) row.pair = pair;
+    return row;
+  });
 }
 
 /* Published back to state.json after every change, so the landing banner and
@@ -1300,6 +1324,57 @@ function nomOrganiserEdit(payload, add) {
   var pub = nomPublish(got.round.id, rec,
     add ? 'The organiser added a nomination' : 'The organiser removed a nomination');
   return { ok: true, counts: pub.counts, turnout: pub.turnout, published: pub.published };
+}
+
+/* ---- Split or Together, per book ----
+   Set by the organiser while a round is open, and still after it closes,
+   because the vote is launched from the closed pane and an untagged
+   candidate has to be fixable where that is noticed. Same shape as
+   nomOrganiserEdit: check, lock, write the private store, republish. The
+   round itself is never rewritten, so nominations and ballots cannot be
+   caught by this. */
+function nomTagSet(payload) {
+  var email = whoIs(payload.token);
+  if (!email) return { ok: false, error: 'signed out' };
+  var mine = propEmail('ORGANISER_EMAIL');
+  if (!mine) return { ok: false, error: 'ORGANISER_EMAIL is not set' };
+  if (normEmail(email) !== normEmail(mine)) return { ok: false, error: 'organiser only' };
+  var got = nomRoundFor(payload.roundId);
+  if (typeof got === 'string') return { ok: false, error: got };
+
+  var recId = String(payload.recId || '');
+  if (!recId) return { ok: false, error: 'no book' };
+  /* Sent as '' to clear it. Anything that is neither that nor one of the two
+     is a caller that has gone wrong, and is refused rather than stored. */
+  var raw = String(payload.pair == null ? '' : payload.pair).toLowerCase().trim();
+  if (raw && NOM_PAIRS.indexOf(raw) === -1) return { ok: false, error: 'not a tag' };
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  var rec, refused = '';
+  try {
+    rec = nomsRead(got.round.id);
+    /* Only a book that is actually standing. A tag on one that is not would
+       never be published, so storing it would be a silent no-op. The refusal
+       is carried out of the block rather than returned from inside it: a
+       return here would run the finally and then the release below it, and
+       the lock would be given back twice. */
+    var standing = Object.keys(rec.members).some(function (mid) {
+      return String((rec.members[mid] || {}).recId || '') === recId;
+    }) || rec.organiser.indexOf(recId) !== -1;
+    if (!standing) refused = 'that book is not standing in this round';
+    else {
+      if (raw) rec.tags[recId] = raw; else delete rec.tags[recId];
+      nomsWrite(got.round.id, rec);
+    }
+  } finally {
+    lock.releaseLock();
+  }
+  if (refused) return { ok: false, error: refused };
+  var pub = nomPublish(got.round.id, rec,
+    raw ? ('Tagged a nomination ' + raw) : 'Cleared a nomination tag');
+  return { ok: true, pair: raw, counts: pub.counts, turnout: pub.turnout,
+           published: pub.published };
 }
 
 /* ---- reopening a round that has closed ----
@@ -1529,6 +1604,7 @@ function doPost(e) {
   if (kind === 'nom-who') return json(nomWho(payload));
   if (kind === 'nom-add') return json(nomOrganiserEdit(payload, true));
   if (kind === 'nom-del') return json(nomOrganiserEdit(payload, false));
+  if (kind === 'nom-tag') return json(nomTagSet(payload));
   if (kind === 'nom-reopen') return json(nomReopen(payload));
   if (kind === 'vote-mail') return json(voteMailStatus(payload));
   if (kind === 'vote-hide') return json(voteResultsVisible(payload, true));
