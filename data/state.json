@@ -1,5 +1,5 @@
 {
-  "rev": 1862,
+  "rev": 1863,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1563,7 +1563,8 @@
             "mb-munn9nj7dj0fl",
             "mb-mv75yt4orjyed",
             "mb-mtcdg54c8cyyc"
-          ]
+          ],
+          "carried": true
         },
         {
           "id": "pred-948b6c5e-492",
@@ -1697,6 +1698,17 @@
             "mb-saira",
             "mb-mt3zx2lgcj3x8",
             "mb-mv75yt4orjyed"
+          ]
+        },
+        {
+          "id": "pred-87e26590-b3b",
+          "text": "El is going to be betrayed in some form or another. As bait so other can make it out of graduation. This could also be out of the goodness of her heart",
+          "by": "",
+          "byIds": [
+            "mb-saira",
+            "mb-munn9nj7dj0fl",
+            "mb-mv75yt4orjyed",
+            "mb-mtcdg54c8cyyc"
           ]
         }
       ],
