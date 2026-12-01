@@ -882,6 +882,23 @@ a.getrow:hover{background:var(--sunk)}
    wraps as one, so a tag never ends up on the line below a different book. */
 .checkpair{display:inline-flex;align-items:center;gap:7px;flex-wrap:nowrap;max-width:100%}
 .checkpair > label{min-width:0}
+/* With a Why box under each one the pills cannot sit in a row any more:
+   each candidate becomes a block of its own, the width of the panel. */
+.checkgrid--rows{flex-direction:column;align-items:stretch;gap:14px}
+.checkgrid--rows > .pairwhybox{margin-top:-6px}
+/* ---- the organiser's Why box ---- */
+.pairwhybox{margin-top:7px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.pairwhybox__l{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted)}
+.pairwhybox__l .hint{text-transform:none;letter-spacing:0;font-size:11.5px}
+/* Three lines deep: most of what she writes fits without scrolling, and a
+   note already saved can be read back without dragging the handle. */
+.pairwhybox__t{width:100%;min-height:78px;resize:vertical;font-size:14px;line-height:1.45}
+.pairwhybox__f{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.pairwhybox__n{font-family:var(--f-mono);font-size:11px;color:var(--muted);
+  font-variant-numeric:tabular-nums}
+/* Only once it is nearly full, so the count is a warning rather than noise. */
+.pairwhybox__n--low{color:var(--flare)}
 .divider{height:2px;background:var(--edge);border:0;margin:26px 0}
 
 /* ============ carousels ============ */
@@ -1330,6 +1347,20 @@ a.getrow:hover{background:var(--sunk)}
   text-transform:uppercase;white-space:nowrap}
 .pairtag--split{color:var(--grape)}
 .pairtag--together{color:var(--surf)}
+/* The same two colours again, as a note under the summary rather than a
+   badge: a rule down the left in the tag's colour, the word itself leading
+   the line, and her own text after it with the breaks she typed. */
+.pairwhy{margin-top:14px;padding:2px 0 2px 13px;border-left:3px solid currentColor;
+  white-space:pre-wrap;overflow-wrap:break-word}
+.pairwhy--split{color:var(--grape)}
+.pairwhy--together{color:var(--surf)}
+.pairwhy__k{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.11em;
+  text-transform:uppercase}
+.pairwhy__k::after{content:":"}
+/* The words are the page's ordinary ink: the colour is the tag's business,
+   and a whole paragraph of it would read as a warning rather than a note. */
+.pairwhy__t{display:block;margin-top:5px;color:var(--ink);font-size:15px;
+  white-space:pre-wrap}
 /* On a cover it goes bottom left, above the foot bar: the top left is the
    nomination tag's and the top right is the endorse pill's, and a third
    badge in either corner would crowd one of them. */
@@ -3957,7 +3988,7 @@ var DEV_SAFE = ["ping", "details", "summarise", "images", "agenote"];
    older than this will take a save, answer that it worked, and quietly drop
    whatever that version had not been taught about — which is exactly how a
    summary could be typed, saved and lost with a success message over it. */
-var SCRIPT_WANT = "2026-12-01a";
+var SCRIPT_WANT = "2026-12-01b";
 
 /* Add ?debug=endpoint to the address to watch every call to the script go
    out and come back: the kind, the URL, the status, how long it took and the
@@ -5718,6 +5749,48 @@ document.addEventListener("input", function(e){
   if(!n.getAttribute("data-dual")) return;
   dualApply(n, n.value);
 });
+/* The Why box. The draft is kept out of the DOM because Admin redraws on
+   any change anywhere and would otherwise swallow half-typed words; the
+   counter and the Save button are moved by hand here rather than by a
+   redraw, because redrawing the panel under a cursor loses the cursor. */
+document.addEventListener("input", function(e){
+  var n = e.target;
+  if(!n || !n.getAttribute || !n.getAttribute("data-whyrec")) return;
+  var key = pairWhyKey(n.getAttribute("data-whyround"), n.getAttribute("data-whyrec"));
+  pairWhyDraft[key] = n.value;
+  pairWhyFit(n);
+  var box = n.closest(".pairwhybox");
+  if(!box) return;
+  var count = box.querySelector(".pairwhybox__n");
+  if(count){
+    count.textContent = n.value.length + " / " + NOM_WHY_MAX;
+    count.classList.toggle("pairwhybox__n--low", NOM_WHY_MAX - n.value.length <= 50);
+  }
+  /* Save and Undo appear the moment it differs from what is stored, and go
+     again when it matches. Drawn once here rather than by renderAdmin(). */
+  var foot = box.querySelector(".pairwhybox__f");
+  var saved = pairWhySaved(n.getAttribute("data-whyround"), n.getAttribute("data-whyrec"));
+  var dirty = n.value !== saved;
+  var has = !!foot && !!foot.querySelector("[data-whysave]");
+  if(foot && dirty !== has){
+    if(dirty){
+      foot.insertAdjacentHTML("beforeend",
+        '<button class="btn btn--sm btn--surf" type="button" data-whysave="' + esc(key) + '">Save</button>' +
+        '<button class="btn btn--sm btn--ghost" type="button" data-whyundo="' + esc(key) + '">Undo</button>');
+      var note = foot.querySelector(".hint"); if(note) note.remove();
+    }else{
+      [].forEach.call(foot.querySelectorAll("[data-whysave],[data-whyundo]"),
+        function(b){ b.remove(); });
+      if(n.value) foot.insertAdjacentHTML("beforeend", '<span class="hint">Saved.</span>');
+    }
+  }
+});
+/* What the script holds for this book, which is what a draft is measured
+   against. */
+function pairWhySaved(roundId, recId){
+  var r = roundById(roundId);
+  return r ? nomWhyOf(r, recId) : "";
+}
 /* Search as you type, but not on every keystroke: the shelf is re-sorted and
    re-laid-out on each pass, and a fast typist would queue a dozen of those up
    behind the word they are still writing. One redraw, 150ms after they stop. */
@@ -6530,6 +6603,45 @@ function pairPillHTML(pair){
   var v = String(pair || "").toLowerCase();
   if(NOM_PAIRS.indexOf(v) === -1) return "";
   return '<span class="pairtag pairtag--' + v + '">' + esc(NOM_PAIR_LABEL[v]) + "</span>";
+}
+/* Why it is being read that way, if the organiser said. Stored beside the
+   tag and read the same way. */
+var NOM_WHY_MAX = 500;
+function nomWhyOf(r, recId){
+  var hit = nomList(r).filter(function(x){ return String(x.id) === String(recId); })[0];
+  return hit ? String(hit.why || "") : "";
+}
+/* The line a member reads: the tag, and her words after it when there are
+   any. Nothing at all without a tag -- an explanation with no tag is
+   half a sentence, and the tag is what it is explaining.
+
+   esc() because the text is typed into a box and goes onto a page, and
+   pre-wrap because she wrote the line breaks on purpose. */
+function pairWhyHTML(pair, why){
+  var v = String(pair || "").toLowerCase();
+  if(NOM_PAIRS.indexOf(v) === -1) return "";
+  var text = String(why || "").trim();
+  return '<p class="pairwhy pairwhy--' + v + '">' +
+    '<span class="pairwhy__k">' + esc(NOM_PAIR_LABEL[v]) + "</span>" +
+    (text ? '<span class="pairwhy__t">' + esc(text) + "</span>" : "") +
+    "</p>";
+}
+/* What a book panel should say about this, whichever round it comes from.
+   While the nominations are showing it is the round's entry; once a vote
+   has launched the round is superseded and the ballot carries its own
+   copy, so that is read instead. */
+function bookPairWhyHTML(recId){
+  var r = nomTabRound();
+  if(r && nomHas(r, recId)){
+    return pairWhyHTML(nomPairOf(r, recId), nomWhyOf(r, recId));
+  }
+  var v = voteTabRound();
+  if(v){
+    var c = (v.candidates || []).filter(function(x){
+      return String(x.id) === String(recId); })[0];
+    if(c) return pairWhyHTML(c.pair, c.why);
+  }
+  return "";
 }
 function voteStatusOf(v){
   if(!v) return "none";
@@ -8152,6 +8264,10 @@ function openBookDetail(o, kind, focus){
       : "") +
     '<hr class="divider">' +
     '<p style="white-space:pre-wrap">' + esc(o.blurb || "No summary written yet.") + "</p>" +
+    /* How the club is reading this one, straight under what the book is
+       about -- which is the question it answers. Read-only here; only the
+       organiser sets it, in Admin. */
+    bookPairWhyHTML(o.id) +
     (o.myReview
       ? '<div class="myreview"><span class="myreview__k">' +
         esc(o.whose ? o.whose + "\u2019s review" : "My review") + "</span>" +
@@ -10211,6 +10327,19 @@ function renderAdminPane(){
     : adminTab === "vote" ? paneVote()
     : adminTab === "inbox" ? paneInbox()
     : paneSettings();
+  pairWhyFitAll();
+}
+/* A note already written should be readable without dragging the corner,
+   and three rows is not enough for one at 360. Each box takes the height of
+   what is in it, up to a point -- past that it scrolls, because a panel is
+   not a page. */
+function pairWhyFit(n){
+  if(!n) return;
+  n.style.height = "auto";
+  n.style.height = Math.max(78, Math.min(n.scrollHeight + 2, 260)) + "px";
+}
+function pairWhyFitAll(){
+  [].forEach.call(document.querySelectorAll("[data-whyrec]"), pairWhyFit);
 }
 
 function imgField(label, kind, id, cur, round){
@@ -11312,6 +11441,41 @@ function nomPickOn(id){ return nomPick[id] !== false; }
    finger. Disabled while a call is in flight for that book, so a double tap
    cannot send two. */
 var pairBusy = {};
+/* What is in each box right now, against what the script holds. Kept out
+   here so a redraw -- which Admin does on any change anywhere -- does not
+   throw away half-typed words. Keyed round|book, like pairBusy. */
+var pairWhyDraft = {};
+function pairWhyKey(roundId, recId){ return roundId + "|" + recId; }
+/* The box under the pills. Always offered, whatever the tag says: a tag set
+   after the words are written is the ordinary way round, and clearing a tag
+   does not throw the words away either. Save appears only when there is
+   something to save, so the row is quiet until it is being used. */
+function pairWhyHTMLAdmin(roundId, recId, saved){
+  var key = pairWhyKey(roundId, recId);
+  var busy = !!pairBusy[key];
+  var cur = pairWhyDraft.hasOwnProperty(key) ? pairWhyDraft[key] : String(saved || "");
+  var dirty = cur !== String(saved || "");
+  var left = NOM_WHY_MAX - cur.length;
+  return '<div class="pairwhybox">' +
+    '<label class="pairwhybox__l" for="why-' + esc(key) + '">Why? ' +
+      '<span class="hint">(e.g. subject matter, trigger warnings)</span></label>' +
+    '<textarea class="input pairwhybox__t" id="why-' + esc(key) + '" rows="3" ' +
+      'maxlength="' + NOM_WHY_MAX + '" data-whyround="' + esc(roundId) + '" ' +
+      'data-whyrec="' + esc(recId) + '" placeholder="Optional"' +
+      (busy ? " disabled" : "") + ">" + esc(cur) + "</textarea>" +
+    '<div class="pairwhybox__f">' +
+      '<span class="pairwhybox__n' + (left <= 50 ? " pairwhybox__n--low" : "") + '">' +
+        esc(cur.length) + " / " + NOM_WHY_MAX + "</span>" +
+      (dirty
+        ? '<button class="btn btn--sm btn--surf" type="button" data-whysave="' + esc(key) + '"' +
+            (busy ? " disabled" : "") + ">Save</button>" +
+          '<button class="btn btn--sm btn--ghost" type="button" data-whyundo="' + esc(key) + '"' +
+            (busy ? " disabled" : "") + ">Undo</button>"
+        : (cur
+            ? '<span class="hint">Saved.</span>'
+            : "")) +
+    "</div></div>";
+}
 function pairSetHTML(roundId, recId, pair){
   var busy = !!pairBusy[roundId + "|" + recId];
   var opts = [["", "Not set"], ["split", "Split"], ["together", "Together"]];
@@ -11439,7 +11603,9 @@ function paneNomPart(){
                     esc(x.id) + '" data-nomwho="">Remove mine</button>'
                   : "") +
                 pairSetHTML(r.id, x.id, nomPairOf(r, x.id)) +
-                "</div></div>";
+                "</div>" +
+                pairWhyHTMLAdmin(r.id, x.id, nomWhyOf(r, x.id)) +
+                "</div>";
             }).join("") + "</div>"
           : '<p class="hint" style="margin:0">Nothing yet.</p>') + "</div>" +
       nomWaitingHTML(r, false) +
@@ -11613,7 +11779,7 @@ function nomClosedDetail(r, withActions){
         '<span class="pill">' + esc(r.turnout || 0) + " nominated</span>" +
         (r.test ? '<span class="pill">test — only you</span>' : "") + "</div>" +
       (picks.length
-        ? (withActions ? '<div class="checkgrid" style="margin-top:10px">' : '<div class="tagbank" style="margin-top:10px">') +
+        ? (withActions ? '<div class="checkgrid checkgrid--rows" style="margin-top:10px">' : '<div class="tagbank" style="margin-top:10px">') +
             sortedByTitle(picks.map(function(x){
               var b = recById(x.id);
               return { id: x.id, title: b ? b.title : x.id, author: b ? b.author : "",
@@ -11635,7 +11801,8 @@ function nomClosedDetail(r, withActions){
                 (x.gone ? "no longer in the recommendations"
                         : esc(x.n) + (x.n === 1 ? " nomination" : " nominations") +
                           (x.org ? " · yours" : "")) + "</span></label>" +
-                (x.gone ? "" : pairSetHTML(r.id, x.id, nomPairOf(r, x.id))) + "</span>";
+                (x.gone ? "" : pairSetHTML(r.id, x.id, nomPairOf(r, x.id))) + "</span>" +
+                (x.gone ? "" : pairWhyHTMLAdmin(r.id, x.id, nomWhyOf(r, x.id)));
             }).join("") + "</div>" +
           (!withActions ? "" : "") +
           (withActions && on.length > NOM_BALLOT_EASY
@@ -12988,6 +13155,48 @@ document.addEventListener("click", async function(e){
     renderAll(); renderAdmin();
     return;
   }
+  /* Undo: back to what the script holds, and the draft forgotten. */
+  if((el = t.closest("[data-whyundo]"))){
+    delete pairWhyDraft[el.getAttribute("data-whyundo")];
+    renderAdmin();
+    return;
+  }
+  if((el = t.closest("[data-whysave]"))){
+    var wKey = el.getAttribute("data-whysave");
+    var wCut = wKey.indexOf("|");
+    var wRound = wKey.slice(0, wCut), wRec = wKey.slice(wCut + 1);
+    var wr = roundById(wRound); if(!wr) return;
+    var wText = pairWhyDraft.hasOwnProperty(wKey) ? pairWhyDraft[wKey] : "";
+    if(wText.length > NOM_WHY_MAX){
+      say("That is " + wText.length + " characters and the limit is " +
+        NOM_WHY_MAX + ".", "bad");
+      return;
+    }
+    if(pairBusy[wKey]) return;
+    pairBusy[wKey] = 1; renderAdmin();
+    /* Only `why` goes up. The tag is absent from the payload, which the
+       script reads as leave it alone -- so saving words cannot disturb a
+       tag, and setting a tag cannot disturb words. */
+    var wres = await callEndpoint("nom-tag",
+      { token: sessionToken(), roundId: wRound, recId: wRec, why: wText });
+    delete pairBusy[wKey];
+    if(!(wres && wres.ok)){
+      say("Couldn\u2019t save that: " +
+        (endpointTrouble(wres && wres.error, wres && wres.detail) ||
+         (wres && wres.error) || "no answer"), "bad");
+      renderAdmin();
+      return;
+    }
+    wr.nominated = wres.counts || wr.nominated;
+    if(typeof wres.turnout === "number") wr.turnout = wres.turnout;
+    delete pairWhyDraft[wKey];
+    var wBook = recById(wRec);
+    say(wText
+      ? ("Saved the note on " + (wBook ? wBook.title : "that book") + ".")
+      : ("Cleared the note on " + (wBook ? wBook.title : "that book") + "."), "ok");
+    renderAll(); renderAdmin();
+    return;
+  }
   if((el = t.closest("[data-pairround]"))){
     var pRound = el.getAttribute("data-pairround");
     var pRec = el.getAttribute("data-pairrec");
@@ -13177,6 +13386,8 @@ document.addEventListener("click", async function(e){
            and may have been archived. */
         var cPair = pairFrom ? nomPairOf(pairFrom, r.id) : "";
         if(cPair) cand.pair = cPair;
+        var cWhy = pairFrom ? nomWhyOf(pairFrom, r.id) : "";
+        if(cWhy) cand.why = cWhy;
         picked.push(cand);
       }
     });

@@ -20,7 +20,7 @@
    app — and every confusing hour spent on this script has come from that gap.
    Compare scriptVersion() in the editor against what the /exec URL reports in
    a browser; if they differ, the deployment is stale. */
-var SCRIPT_VERSION = '2026-12-01a';
+var SCRIPT_VERSION = '2026-12-01b';
 
 var REPO_OWNER  = 'sairanoorhadi';
 var REPO_NAME   = 'cousins-book-club';
@@ -1101,6 +1101,10 @@ function nomsRead(id) {
      by book id, so a book withdrawn and put forward again comes back with
      what it was last called, which the organiser can then change. */
   if (!rec.tags || typeof rec.tags !== 'object') rec.tags = {};
+  /* Why it is being read that way, in the organiser's own words. Beside the
+     tags and for the same reason: the published array is rebuilt from here
+     on every change, so anything written straight into it would not last. */
+  if (!rec.whys || typeof rec.whys !== 'object') rec.whys = {};
   return rec;
 }
 /* The only two it may be. Anything else, including the empty string, means
@@ -1109,6 +1113,16 @@ var NOM_PAIRS = ['split', 'together'];
 function nomPairClean(v) {
   v = String(v == null ? '' : v).toLowerCase().trim();
   return NOM_PAIRS.indexOf(v) === -1 ? '' : v;
+}
+/* A couple of sentences, not an essay: enough for subject matter or a
+   warning, short enough that it reads inside a book panel. Enforced here as
+   well as by the box, because the box is one way to reach this URL. */
+var NOM_WHY_MAX = 500;
+/* Carriage returns out, so a line break counts the same however the
+   organiser's browser sends it, and the ends trimmed -- a box holding
+   nothing but a newline is a box holding nothing. */
+function nomWhyClean(v) {
+  return String(v == null ? '' : v).replace(/\r\n?/g, '\n').trim();
 }
 function nomsWrite(id, rec) {
   PropertiesService.getScriptProperties().setProperty(nomKeyFor(id), JSON.stringify(rec));
@@ -1139,11 +1153,16 @@ function nomCounts(rec) {
      already reads the published list gets it without asking for it. Absent
      when not set: an entry with no `pair` and an entry with pair:'' would
      mean the same thing, and one of them is a field to get wrong. */
-  var tags = rec.tags || {};
+  var tags = rec.tags || {}, whys = rec.whys || {};
   return order.map(function (rid) {
     var row = byRec[rid];
     var pair = nomPairClean(tags[rid]);
     if (pair) row.pair = pair;
+    /* Published whether or not there is a tag to go with it. The page shows
+       nothing without one, but keeping the text means an accidental Not set
+       does not throw away what she wrote. */
+    var why = nomWhyClean(whys[rid]);
+    if (why) row.why = why;
     return row;
   });
 }
@@ -1344,10 +1363,29 @@ function nomTagSet(payload) {
 
   var recId = String(payload.recId || '');
   if (!recId) return { ok: false, error: 'no book' };
-  /* Sent as '' to clear it. Anything that is neither that nor one of the two
-     is a caller that has gone wrong, and is refused rather than stored. */
-  var raw = String(payload.pair == null ? '' : payload.pair).toLowerCase().trim();
-  if (raw && NOM_PAIRS.indexOf(raw) === -1) return { ok: false, error: 'not a tag' };
+  /* The tag and the explanation are set separately -- the pills send one,
+     the box sends the other -- so a field that is absent is left exactly as
+     it was. Present and empty is what clears either of them. */
+  var setPair = payload.hasOwnProperty('pair') && payload.pair !== null;
+  var setWhy = payload.hasOwnProperty('why') && payload.why !== null;
+  if (!setPair && !setWhy) return { ok: false, error: 'nothing to set' };
+
+  var raw = '';
+  if (setPair) {
+    /* Sent as '' to clear it. Anything that is neither that nor one of the
+       two is a caller that has gone wrong, and is refused rather than
+       stored. */
+    raw = String(payload.pair).toLowerCase().trim();
+    if (raw && NOM_PAIRS.indexOf(raw) === -1) return { ok: false, error: 'not a tag' };
+  }
+  var why = '';
+  if (setWhy) {
+    why = nomWhyClean(payload.why);
+    if (why.length > NOM_WHY_MAX) {
+      return { ok: false, error: 'that explanation is too long',
+               detail: why.length + ' characters, and the limit is ' + NOM_WHY_MAX };
+    }
+  }
 
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
@@ -1364,17 +1402,23 @@ function nomTagSet(payload) {
     }) || rec.organiser.indexOf(recId) !== -1;
     if (!standing) refused = 'that book is not standing in this round';
     else {
-      if (raw) rec.tags[recId] = raw; else delete rec.tags[recId];
+      if (setPair) { if (raw) rec.tags[recId] = raw; else delete rec.tags[recId]; }
+      if (setWhy) { if (why) rec.whys[recId] = why; else delete rec.whys[recId]; }
       nomsWrite(got.round.id, rec);
     }
   } finally {
     lock.releaseLock();
   }
   if (refused) return { ok: false, error: refused };
-  var pub = nomPublish(got.round.id, rec,
-    raw ? ('Tagged a nomination ' + raw) : 'Cleared a nomination tag');
-  return { ok: true, pair: raw, counts: pub.counts, turnout: pub.turnout,
-           published: pub.published };
+  var note = setPair
+    ? (raw ? ('Tagged a nomination ' + raw) : 'Cleared a nomination tag')
+    : (why ? 'Explained a nomination tag' : 'Cleared a nomination explanation');
+  var pub = nomPublish(got.round.id, rec, note);
+  var out = { ok: true, counts: pub.counts, turnout: pub.turnout,
+              published: pub.published };
+  if (setPair) out.pair = raw;
+  if (setWhy) out.why = why;
+  return out;
 }
 
 /* ---- reopening a round that has closed ----

@@ -194,11 +194,113 @@ console.log('\n=== withdrawn and put forward again ===');
   check('  to the new value', entry(s, 'r3'), (entry(s, 'r3') || {}).pair === 'together');
 }
 
+console.log('\n=== the explanation beside the tag ===');
+{
+  const s = boot([round()]);
+  const why = (recId, text) => s.call('nom-tag',
+    { token: 'org-token', roundId: 'nom-1', recId: recId, why: text });
+
+  const res = why('r1', 'Heavy on grief in the back half.');
+  check('it is taken on its own', res, res.ok === true &&
+    res.why === 'Heavy on grief in the back half.');
+  check('  and lands on the published entry', entry(s, 'r1'),
+    (entry(s, 'r1') || {}).why === 'Heavy on grief in the back half.');
+  check('  in the private store beside the tags', stored(s).whys,
+    stored(s).whys.r1 === 'Heavy on grief in the back half.');
+  check('  without inventing a tag', entry(s, 'r1'),
+    (entry(s, 'r1') || {}).pair === undefined);
+
+  /* the two are set separately and must not tread on each other */
+  tag(s, 'r1', 'split');
+  check('tagging afterwards keeps the words',
+    [(entry(s, 'r1') || {}).pair, (entry(s, 'r1') || {}).why],
+    (entry(s, 'r1') || {}).pair === 'split' &&
+    (entry(s, 'r1') || {}).why === 'Heavy on grief in the back half.');
+  why('r1', 'Two sittings suits it better.');
+  check('  and rewriting them keeps the tag',
+    [(entry(s, 'r1') || {}).pair, (entry(s, 'r1') || {}).why],
+    (entry(s, 'r1') || {}).pair === 'split' &&
+    (entry(s, 'r1') || {}).why === 'Two sittings suits it better.');
+  tag(s, 'r1', '');
+  check('clearing the tag does NOT throw the words away', entry(s, 'r1'),
+    (entry(s, 'r1') || {}).pair === undefined &&
+    (entry(s, 'r1') || {}).why === 'Two sittings suits it better.');
+  check('  and an empty string clears them deliberately', why('r1', ''),
+    why('r1', '').ok === true && (entry(s, 'r1') || {}).why === undefined);
+  check('  which also takes it out of the store', stored(s).whys,
+    stored(s).whys.r1 === undefined);
+}
+
+console.log('\n=== what the explanation refuses ===');
+{
+  const s = boot([round()]);
+  const why = (recId, text, who) => s.call('nom-tag',
+    { token: who || 'org-token', roundId: 'nom-1', recId: recId, why: text });
+  check('a member cannot write one', why('r1', 'hello', 'mem-token'),
+    why('r1', 'hello', 'mem-token').error === 'organiser only');
+  const long = new Array(520).join('x');
+  const big = why('r1', long);
+  check('over 500 characters is refused', [big.error, big.detail],
+    big.ok === false && /too long/.test(big.error));
+  check('  and nothing was stored', stored(s).whys,
+    Object.keys(stored(s).whys || {}).length === 0);
+  const edge = why('r1', new Array(501).join('y'));
+  check('exactly 500 is taken', [edge.ok, (entry(s, 'r1') || {}).why.length],
+    edge.ok === true && (entry(s, 'r1') || {}).why.length === 500);
+  check('a book that is not standing is refused', why('r2', 'hello'),
+    /not standing/.test(why('r2', 'hello').error || ''));
+  check('sending neither field is refused',
+    s.call('nom-tag', { token: 'org-token', roundId: 'nom-1', recId: 'r1' }).error,
+    s.call('nom-tag', { token: 'org-token', roundId: 'nom-1', recId: 'r1' })
+      .error === 'nothing to set');
+  check('the refusals left the lock alone', s.locksHeld(), s.locksHeld() === 0);
+}
+
+console.log('\n=== line breaks and odd text ===');
+{
+  const s = boot([round()]);
+  const why = (text) => s.call('nom-tag',
+    { token: 'org-token', roundId: 'nom-1', recId: 'r1', why: text });
+  why('One line.\r\nAnd another.\r\n\r\nA third.');
+  check('carriage returns are normalised away', JSON.stringify((entry(s, 'r1') || {}).why),
+    (entry(s, 'r1') || {}).why === 'One line.\nAnd another.\n\nA third.');
+  why('   \n  ');
+  check('a box of whitespace counts as empty', entry(s, 'r1'),
+    (entry(s, 'r1') || {}).why === undefined);
+  /* stored verbatim: escaping is the page's job, at the point of display */
+  why('<script>alert(1)</script> & "quotes"');
+  check('markup is stored as written, not mangled', (entry(s, 'r1') || {}).why,
+    (entry(s, 'r1') || {}).why === '<script>alert(1)</script> & "quotes"');
+}
+
+console.log('\n=== it survives a republish, like the tag ===');
+{
+  const s = boot([round()]);
+  s.call('nom-tag', { token: 'org-token', roundId: 'nom-1', recId: 'r1',
+    pair: 'split', why: 'Split for the grief.' });
+  check('both can be sent in one call',
+    [(entry(s, 'r1') || {}).pair, (entry(s, 'r1') || {}).why],
+    (entry(s, 'r1') || {}).pair === 'split' &&
+    (entry(s, 'r1') || {}).why === 'Split for the grief.');
+  const cast = s.call('nom-cast', { token: 'mem-token', roundId: 'nom-1', recId: 'r2' });
+  check('somebody nominates, rebuilding the list', cast, cast.ok === true);
+  check('  the words are still there', entry(s, 'r1'),
+    (entry(s, 'r1') || {}).why === 'Split for the grief.');
+  check('  and the new arrival has none', entry(s, 'r2'),
+    !!entry(s, 'r2') && entry(s, 'r2').why === undefined);
+  /* withdrawn and back again, the way the tag behaves */
+  s.call('nom-tag', { token: 'org-token', roundId: 'nom-1', recId: 'r3', why: 'Organiser pick.' });
+  s.call('nom-del', { token: 'org-token', roundId: 'nom-1', recId: 'r3' });
+  s.call('nom-add', { token: 'org-token', roundId: 'nom-1', recId: 'r3' });
+  check('a book put forward again brings its words back', entry(s, 'r3'),
+    (entry(s, 'r3') || {}).why === 'Organiser pick.');
+}
+
 console.log('\n=== the version pair ===');
 {
   const s = boot([round()]);
   const ping = s.call('ping', {});
-  check('the script says which copy it is', ping.version, ping.version === '2026-12-01a');
+  check('the script says which copy it is', ping.version, ping.version === '2026-12-01b');
 }
 
 console.log(bad ? ('\n' + bad + ' FAILED') : '\nall good');

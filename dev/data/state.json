@@ -1,5 +1,5 @@
 {
-  "rev": 1346,
+  "rev": 1347,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -2350,14 +2350,16 @@
           "title": "The Book Thief",
           "author": "Markus Zusak",
           "cover": "",
-          "pair": "split"
+          "pair": "split",
+          "why": "Set in Nazi Germany and narrated by Death. Deaths of children, air raids and the camps are on the page, not off it.\n\nSplitting it gives the back half room — that is where most of it lands."
         },
         {
           "id": "rc-1984",
           "title": "1984",
           "author": "George Orwell",
           "cover": "",
-          "pair": "together"
+          "pair": "together",
+          "why": "Grim but not graphic. One stretch of torture near the end.\nShort enough to carry in one go."
         },
         {
           "id": "rc-kite",
@@ -2395,13 +2397,15 @@
           "id": "rc-thief",
           "n": 3,
           "org": false,
-          "pair": "split"
+          "pair": "split",
+          "why": "Set in Nazi Germany and narrated by Death. Deaths of children, air raids and the camps are on the page, not off it.\n\nSplitting it gives the back half room — that is where most of it lands."
         },
         {
           "id": "rc-1984",
           "n": 2,
           "org": false,
-          "pair": "together"
+          "pair": "together",
+          "why": "Grim but not graphic. One stretch of torture near the end.\nShort enough to carry in one go."
         },
         {
           "id": "rc-kite",
