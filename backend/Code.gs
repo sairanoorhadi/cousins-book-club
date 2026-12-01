@@ -514,7 +514,7 @@ function voteMailCopy(state, v, stage) {
           'Whatever you put forward before is still there \u2014 nothing was lost. ' +
             'You can change it, or put a book forward now if you did not before.', '',
           nomLink(), '',
-          'Whatever is nominated becomes the shortlist we then vote on.'].join('\n') };
+          'Whatever is nominated is what we then vote on.'].join('\n') };
     }
     if (stage === 'remind') {
       return { subject: tag + clubName + ': ' + VOTE_REMIND_HOURS +
@@ -524,13 +524,13 @@ function voteMailCopy(state, v, stage) {
           'Pick any book from the recommendations \u2014 one each. You can change it ' +
             'until nominations close.', '',
           nomLink(), '',
-          'Whatever is nominated becomes the shortlist we vote on.'].join('\n') };
+          'Whatever is nominated is what we vote on.'].join('\n') };
     }
     return { subject: tag + clubName + ': nominations are now open',
       body: [clubName, '',
         'Nominations are now open for the book we read next.', '',
         'Put one book forward from the recommendations \u2014 one each. Whatever is ' +
-          'nominated becomes the shortlist we then vote on.', '',
+          'nominated is what we then vote on.', '',
         'Nominations close ' + closes + '.', '',
         nomLink(), '',
         'You can change or withdraw your nomination until they close.'].join('\n') };
@@ -1056,7 +1056,7 @@ function voteMailForget(id) {
 /* ------------------------------------------------------- nominations
 
    The round before the vote: members put books forward, one each, and what
-   comes out of it becomes the shortlist the vote runs on.
+   comes out of it is what the vote runs on.
 
    This shares the vote's machinery rather than copying it. A nomination round
    and a vote are both ROUNDS -- the same window, the same four statuses, the
@@ -1120,7 +1120,7 @@ function nomsForget(id) {
 /* What gets published: one entry per book, however many members chose it, with
    the count and whether the organiser put it there. Several members
    nominating the same book is one entry with n: 2, which is what the Admin
-   list and the shortlist step both want. */
+   list and the vote's candidate list both want. */
 function nomCounts(rec) {
   var byRec = {}, order = [];
   Object.keys(rec.members).forEach(function (mid) {

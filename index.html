@@ -1307,8 +1307,6 @@ a.getrow:hover{background:var(--sunk)}
    phone's line of text carries the same modifier class, and a background,
    a border and a stamp on a line of text made it a second pill under the
    cover. */
-/* On the shortlist: the flare, as the Shortlist badge always was. */
-.reccard__tag.reccard__tag--short{background:var(--flare);color:var(--on-flare)}
 /* The reader's own pick, in the club's own ink rather than the grape, so it
    reads as a different kind of fact from the count beside it on other
    covers. */
@@ -3478,7 +3476,6 @@ function migrate(s){
     if(typeof r.cover !== "string") r.cover = "";
     if(!r.by) r.by = REC_BY[String(r.title||"").toLowerCase().trim()] || "";
     if(typeof r.at !== "string") r.at = "";
-    if(typeof r.shortlist !== "boolean") r.shortlist = false;
     if(typeof r.summarySource !== "string") r.summarySource = "own";
     if(!Array.isArray(r.reviews)) r.reviews = [];
     if(!Array.isArray(r.endorsements)) r.endorsements = [];
@@ -5214,7 +5211,14 @@ function pastMeetingsForBook(bookId){
 }
 function nextMeeting(){ return upcomingMeetings()[0] || null; }
 function approvedRecs(){ return state.recs.filter(function(r){ return r.status === "approved"; }); }
-function shortlistRecs(){ return approvedRecs().filter(function(r){ return r.shortlist; }); }
+/* The books a vote can be launched on: whatever the latest nominations round
+   produced, in whatever order the caller wants them. One that has since been
+   deleted from the recommendations drops out rather than standing as an id. */
+function voteCandidatePool(){
+  var r = currentNom();
+  if(!r) return [];
+  return nomList(r).map(function(x){ return recById(x.id); }).filter(Boolean);
+}
 function endorseCount(r){ return (r.endorsements || []).length; }
 function dislikeCount(r){ return (r.dislikes || []).length; }
 /* what the shelf is ordered by, and what the corner badge shows */
@@ -5998,12 +6002,12 @@ async function nomLoadMine(){
 }
 
 /* ---------- the one tag a cover carries ----------
-   Shortlisted, nominated again, your nomination, nominated so many times,
-   nominated in a round gone by: five facts that were four separate badges,
-   any of which could stack on the same cover -- four deep, on a 106px cover,
-   which left nothing of the book to see. One tag now, top LEFT because the
-   endorse pill owns top right and the two must not crowd each other. The
-   order in recTag() is what decides which: the first answer wins. */
+   Nominated again, your nomination, nominated so many times, nominated in a
+   round gone by: facts that were separate badges, any of which could stack
+   on the same cover -- four deep, on a 106px cover, which left nothing of
+   the book to see. One tag now, top LEFT because the endorse pill owns top
+   right and the two must not crowd each other. The order in recTag() is
+   what decides which: the first answer wins. */
 
 /* Every nomination round that ever ran, oldest first. A cancelled round
    asked the club nothing, and a test round is the organiser's business
@@ -6014,8 +6018,7 @@ function nomRoundsAll(){
   });
 }
 /* The round taking nominations right now, if there is one. A round is
-   history the moment it closes: its books fall to Prev. nominated, unless
-   they were shortlisted out of it. */
+   history the moment it closes: its books fall to Prev. nominated. */
 function nomOpenRound(){
   var r = nomTabRound();
   return r && voteStatusOf(r) === "open" ? r : null;
@@ -6034,9 +6037,6 @@ function nomMonth(r){
     " \u2019" + String(d.getFullYear()).slice(-2);
 }
 function recTag(r){
-  /* The shortlist is where a nomination was headed. Once a book is on it,
-     how it got there is no longer the news. */
-  if(r.shortlist) return { t: "Shortlisted", c: "reccard__tag--short" };
   var open = nomOpenRound();
   var standing = !!open && nomHas(open, r.id);
   var past = nomRoundsFor(r.id).filter(function(x){ return voteStatusOf(x) === "closed"; });
@@ -7046,9 +7046,8 @@ function nominatedRecs(){
   return approvedRecs().filter(function(b){ return want[String(b.id)]; });
 }
 /* The covers above the ballot. They are the books actually standing -- the
-   vote's own candidate list -- rather than everything carrying the shortlist
-   flag, which is what the old Shortlist tab drew and could drift from the
-   ballot the moment the organiser shortlisted something new mid-vote.
+   vote's own candidate list, snapshotted when it was launched, so it cannot
+   drift from the ballot underneath it.
 
    In the order that makes them contenders: most endorsed first, and titles
    settling a tie. It never followed the shelf's Order dropdown, which would
@@ -8745,7 +8744,7 @@ function myVote(rec){
   return "";
 }
 /* You can't endorse your own suggestion — that's just voting for yourself, and
-   the shortlist is ordered by endorsements. Passing on it is still allowed;
+   endorsements order the shelf. Passing on it is still allowed;
    changing your mind about a book you put forward is a fair thing to say. */
 function isOwnRec(rec, name){
   var by = String(rec && rec.by || "").trim().toLowerCase();
@@ -8955,8 +8954,7 @@ function myRecsHTML(){
   };
   return waiting.map(function(it){ return row((it.payload || {}).title || "Untitled", "waiting"); }).join("") +
     mine.map(function(r){
-      return row(r.title, r.status === "approved"
-        ? (r.shortlist ? "on the shortlist" : "on the list")
+      return row(r.title, r.status === "approved" ? "on the list"
         : r.status === "rejected" ? "not taken up" : "waiting");
     }).join("");
 }
@@ -9691,7 +9689,7 @@ var TOUR_STEPS = [
      another: the step means whichever is on the screen. */
   { id:"tags", tiers:"VOM", sel:"#recGrid .reccard__tag, #recGrid .reccard__nomline",
     card:true, title:"The corner tags",
-    text:"Shortlisted, Nominated, Your nomination, or Prev. nominated with the month. Only ever one at a time." },
+    text:"Nominated, Your nomination, Nominated again, or Prev. nominated with the month. Only ever one at a time." },
   { id:"endorse", tiers:"OM", sel:"#recGrid .vote", card:true, title:"Endorse, or don’t",
     text:"Plus if you’d read it, minus if it’s not for you. One each per book, and you can change your mind." },
   { id:"nominate", tiers:"M", sel:".endorse--nom", open:"book", card:true, title:"Nominate one book",
@@ -10438,7 +10436,7 @@ function recDraft(it){
       by: String(p.by || ""), at: String(it.at || "").slice(0, 10),
       cover: safeUrl(p.cover), blurb: String(p.blurb || ""),
       summarySource: String(p.summarySource || "own"),
-      status: "pending", shortlist: false, reviews: [], dislikes: [],
+      status: "pending", reviews: [], dislikes: [],
       /* Endorsements that arrived as duplicate submissions, folded onto the
          waiting item by the script. Carried onto the draft so the organiser
          reviews what the record will actually have. */
@@ -10543,8 +10541,8 @@ function recEditor(r, opts){
         }).join("") + "</div></div>";
     }).join("") +
     '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center">' +
-      /* A draft has nowhere to save to and nothing to shortlist or delete yet:
-         the only thing to do with it is decide, and Approve is what writes the
+      /* A draft has nowhere to save to and nothing to delete yet: the only
+         thing to do with it is decide, and Approve is what writes the
          corrected values down. A real record keeps its own row. */
       (opts.draft
         ? '<button class="btn btn--sm btn--surf" type="button" data-inapprove="' + esc(r.id) + '">Approve</button>' +
@@ -10558,8 +10556,6 @@ function recEditor(r, opts){
             ? '<button class="btn btn--sm btn--surf" type="button" data-approve="' + esc(r.id) + '">Approve</button>' +
               '<button class="btn btn--sm btn--flare" type="button" data-reject="' + esc(r.id) + '">Deny</button>'
             : "") +
-          '<button class="btn btn--sm ' + (r.shortlist ? "btn--flare" : "btn--ghost") + '" type="button" data-rshort="' + esc(r.id) + '">' +
-            (r.shortlist ? "On the shortlist" : "Add to shortlist") + "</button>" +
           '<button class="btn btn--sm btn--ghost" type="button" data-rdel="' + esc(r.id) + '" style="margin-left:auto">Delete permanently</button>') +
     "</div></div></details>";
 }
@@ -10914,7 +10910,7 @@ async function tagMove(kind, owner, id, i, all){
 
 
 /* ---------- Admin: running the vote ---------- */
-/* The ballot is snapshotted at launch. The shortlist goes on changing —
+/* The ballot is snapshotted at launch. The recommendations go on changing —
    books get added and dropped — and a ballot that changed under the people
    voting on it would not be a vote. */
 var voteLaunchOff = {};   /* candidates unticked before launching */
@@ -11127,8 +11123,13 @@ function paneVotePart(){
   }
 
 
-  /* the launch form */
-  var short = shortlistRecs();
+  /* the launch form.
+     A vote runs on what was nominated. There used to be a shortlist in
+     between -- the organiser marked contenders and the ballot was built from
+     the marks -- which meant the club could end up voting on a book nobody
+     had put forward, and meant keeping two lists in step by hand. The books
+     standing are the books nominated, and there is nothing else to keep. */
+  var standing = voteCandidatePool();
   out += '<hr class="divider"><p class="eyebrow">Or</p><h3 style="font-size:20px;margin:8px 0 14px">Launch a vote</h3>';
   /* One round at a time, in both directions: nominations in flight block a
      vote exactly as a vote blocks nominations. */
@@ -11137,14 +11138,22 @@ function paneVotePart(){
     out += '<p class="empty">' + esc(roundBusyNote(busyNow)) + "</p>";
     return out;
   }
-  if(short.length < 2){
-    out += '<p class="empty">Shortlist at least two books first — Recommendations → Add to shortlist.</p>';
+  if(!currentNom()){
+    out += '<p class="empty">A vote runs on what was nominated, so open a nominations round first — the form is below.</p>';
+    return out;
+  }
+  if(standing.length < 2){
+    out += '<p class="empty">' + (standing.length
+      ? "Only one book was nominated, and a vote needs at least two."
+      : "Nothing was nominated in that round, so there is nothing to vote on.") + "</p>";
     return out;
   }
   var now = new Date(), soon = new Date(now.getTime() + 24 * 3600 * 1000);
   out += '<div class="adminrow">' +
-    '<div class="field"><label>Who is standing</label><div class="checkgrid">' +
-      sortedByTitle(short).map(function(r){
+    '<div class="field"><label>Who is standing</label>' +
+      '<p class="hint" style="margin:0 0 8px">Everything nominated in that round. Untick anything that should not be on the ballot.</p>' +
+      '<div class="checkgrid">' +
+      sortedByTitle(standing).map(function(r){
         return "<label><input type=\"checkbox\" data-votecand=\"" + esc(r.id) + "\"" +
           (voteLaunchOff[r.id] ? "" : " checked") + "> " + esc(r.title) + "</label>";
       }).join("") + "</div></div>" +
@@ -11280,13 +11289,13 @@ function voteWindowFrom(opensIso, closesIso, isTest){
 }
 
 /* ---------- Admin: the nominations round ---------- */
-/* Books ticked for the shortlist after a round closes, and the organiser's
+/* Books ticked to go forward to the vote after a round closes, and the organiser's
    picker for an extra nomination. Both last the visit only. */
 var nomPick = {}, nomPickInit = "";
-/* A shortlist much longer than this makes a ballot that asks every member to
+/* A ballot much longer than this asks every member to
    rate every book 1-10 into a chore, and turnout is the thing a vote cannot
    do without. Not a cap -- it is her club -- but it says so. */
-var NOM_SHORTLIST_EASY = 8;
+var NOM_BALLOT_EASY = 8;
 
 function nomPickOn(id){ return nomPick[id] !== false; }
 
@@ -11350,13 +11359,6 @@ function nomReopenState(r){
   var busy = roundInTheWay();
   return { show: true, why: busy ? roundBusyNote(busy) : "" };
 }
-/* Books from this round that are already on the shortlist. Reopening does
-   not take them off it, but it does mean the shortlist is no longer the
-   whole answer, which is worth saying before rather than after. */
-function nomShortlistedFrom(r){
-  return nomList(r).map(function(x){ return recById(x.id); })
-    .filter(function(b){ return b && b.shortlist; });
-}
 function nomReopenHTML(r){
   var re = nomReopenState(r);
   if(!re.show) return "";
@@ -11372,7 +11374,6 @@ function nomReopenHTML(r){
     return head + '<button class="btn btn--sm btn--surf" type="button" data-nomreopen="' +
       esc(r.id) + '">Reopen / extend</button></div>';
   }
-  var short = nomShortlistedFrom(r);
   var soon = new Date(Date.now() + 24 * 3600 * 1000);
   return head + '<div class="adminrow">' +
     '<div class="field"><label for="nomReopenAt">New closing time</label>' +
@@ -11386,13 +11387,6 @@ function nomReopenHTML(r){
         }).join("") + "</div>" +
       '<p class="hint" style="margin:6px 0 0">At least ' +
         (r.test ? VOTE_MIN_TEST_MINUTES + " minutes" : "an hour") + " from now.</p></div>" +
-    (short.length
-      ? '<p class="hint" style="margin:12px 0 0"><strong>' + esc(short.length) +
-        (short.length === 1 ? " of these is" : " of these are") +
-        " already on the shortlist.</strong> Reopening doesn\u2019t take them off it, but " +
-        "anything nominated between now and the new close won\u2019t be on it either \u2014 " +
-        "so the shortlist wants doing again once this closes.</p>"
-      : "") +
     '<div class="field" style="margin-top:12px">' +
       '<label><input type="checkbox" id="nomReopenMail" checked> Email members that nominations reopened</label>' +
       '<p class="hint" style="margin:6px 0 10px">Everyone with an address, whatever their ' +
@@ -11497,7 +11491,7 @@ function paneNomLaunch(){
   var now = new Date(), soon = new Date(now.getTime() + 24 * 3600 * 1000);
   return out + '<div class="adminrow">' +
     '<p class="hint" style="margin:0 0 12px">Every member puts one book forward from the ' +
-      esc(pool.length) + ' approved recommendations. What comes out becomes the shortlist.</p>' +
+      esc(pool.length) + ' approved recommendations. What comes out is what the vote runs on.</p>' +
     '<div class="formgrid">' +
       '<div class="field"><label for="nomOpensWhen">Opens</label>' +
         '<select class="select" id="nomOpensWhen">' +
@@ -11602,10 +11596,10 @@ function voteClosedDetail(v){
       "</div>";
 }
 
-/* The same, for a closed nominations round. The shortlist buttons carry
-   fixed ids, so they are drawn only on the newest closed round -- which is
-   also the only one whose books are still waiting to be shortlisted. Older
-   rounds show their numbers and nothing to press. */
+/* The same, for a closed nominations round. The button that carries the
+   ticked books down to the vote form has a fixed id, so it is drawn only on
+   the newest closed round -- which is also the only one a vote could still
+   be launched from. Older rounds show their numbers and nothing to press. */
 function nomClosedDetail(r, withActions){
     var picks = nomList(r);
     /* Ticked by default, because the ordinary case is taking all of them. */
@@ -11643,15 +11637,14 @@ function nomClosedDetail(r, withActions){
                 (x.gone ? "" : pairSetHTML(r.id, x.id, nomPairOf(r, x.id))) + "</span>";
             }).join("") + "</div>" +
           (!withActions ? "" : "") +
-          (withActions && on.length > NOM_SHORTLIST_EASY
+          (withActions && on.length > NOM_BALLOT_EASY
             ? '<p class="hint" style="margin-top:10px">' + esc(on.length) +
               " books is a long ballot — everyone has to rate every one of them " +
               "1–10. Nothing stops you, but turnout usually likes a shorter list.</p>"
             : "") +
           (withActions
             ? '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">' +
-              '<button class="btn btn--sm btn--surf" type="button" id="nomToShort">Add selected to shortlist</button>' +
-              '<button class="btn btn--sm btn--grape" type="button" id="nomToVote">Add them and open the vote form</button>' +
+              '<button class="btn btn--sm btn--grape" type="button" id="nomToVote">Take the ticked ones to the vote form</button>' +
               "</div>"
             : "")
         : '<p class="empty">Nobody put a book forward.</p>') +
@@ -11709,9 +11702,11 @@ function previousRounds(archived){
    A vote that tied and has no winner: the arithmetic is done, the decision
    is not, and nothing can follow it until she launches a runoff or picks.
    That is the whole list. A held results email resolves itself when the tie
-   does, so it is not its own item; and a closed nominations round whose books
-   never reached the shortlist cannot happen, because something always gets
-   shortlisted. */
+   does, so it is not its own item. A closed nominations round with no vote
+   behind it is a real waiting state now that the shortlist step is gone, but
+   it is not flagged here: closing a round and launching the vote days later
+   is an ordinary way to run one, and a badge on every one of them would say
+   nothing. */
 function roundNeedsAction(r){
   return roundTypeOf(r) === "vote" && voteStatusOf(r) === "closed" &&
     (r.tied || []).length > 0 && !r.winner;
@@ -13130,33 +13125,26 @@ document.addEventListener("click", async function(e){
     return;
   }
   if((el = t.closest("[data-nomsel]"))) return;   /* a tickbox; read at the button */
-  if(t.closest("#nomToShort") || t.closest("#nomToVote")){
-    var toVote = !!t.closest("#nomToVote");
+  /* Carries the ticks down to the launch form. It used to write a shortlist
+     flag onto each book and save the whole state to do it; there is no
+     shortlist now, so it writes nothing anywhere -- it only says which of
+     the nominated books arrive ticked below. */
+  if(t.closest("#nomToVote")){
     var sr = currentNom(); if(!sr) return;
     var chosen = nomList(sr).map(function(x){ return recById(x.id); })
       .filter(function(b){ return b && nomPickOn(b.id); });
     if(!chosen.length){ say("Nothing is ticked.", "bad"); return; }
-    if(toVote && chosen.length < 2){
+    if(chosen.length < 2){
       say("A vote needs at least two books.", "bad"); return;
     }
-    if(!confirm("Add " + chosen.length + (chosen.length === 1 ? " book" : " books") +
-      " to the shortlist?" + (toVote ? " The vote form opens with them as the candidates." : ""))) return;
-    chosen.forEach(function(b){ b.shortlist = true; });
-    if(!await save("Adding to the shortlist…")) return;
-    if(toVote){
-      /* Candidates are read off the shortlist by the vote form, so the
-         prefill IS the shortlist — nothing is carried separately and the two
-         cannot disagree. Everything not nominated is unticked for you. */
-      voteLaunchOff = {};
-      shortlistRecs().forEach(function(b){
-        if(!chosen.some(function(c){ return c.id === b.id; })) voteLaunchOff[b.id] = 1;
-      });
-      say("On the shortlist, and the vote form is ready below with " +
-        chosen.length + " candidates ticked.", "ok");
-    } else {
-      say(chosen.length + (chosen.length === 1 ? " book" : " books") + " on the shortlist.", "ok");
-    }
-    renderAll(); renderAdmin();
+    voteLaunchOff = {};
+    voteCandidatePool().forEach(function(b){
+      if(!chosen.some(function(c){ return c.id === b.id; })) voteLaunchOff[b.id] = 1;
+    });
+    say("The vote form below is ready with " + chosen.length + " of them ticked.", "ok");
+    renderAdmin();
+    var vf = $("voteLaunch");
+    if(vf) vf.scrollIntoView({ block: "center" });
     return;
   }
 
@@ -14255,12 +14243,6 @@ document.addEventListener("click", async function(e){
     if(await save("Saving…")){ renderAll(); renderAdmin(); }
     return;
   }
-  if((el = t.closest("[data-rshort]"))){
-    var sr = recById(el.getAttribute("data-rshort")); if(!sr) return;
-    sr.shortlist = !sr.shortlist;
-    if(await save(sr.shortlist ? "Shortlisting…" : "Removing from shortlist…")){ renderAll(); renderAdmin(); }
-    return;
-  }
   if((el = t.closest("[data-unvote]"))){
     var ur = recById(el.getAttribute("data-rid")); if(!ur) return;
     var ulist = el.getAttribute("data-unvote");
@@ -14623,7 +14605,7 @@ function acceptSubmission(item, opts){
       status: opts.approve ? "approved" : "pending", at: String(item.at || "").slice(0, 10),
       endorsements: preEndorsements(p),
       cover: safeUrl(p.cover), blurb: String(p.blurb || ""), summarySource: String(p.summarySource || "own"),
-      shortlist: false, reviews: [], dislikes: [],
+      reviews: [], dislikes: [],
       ratings: cleanRatings(p.ratings).length ? cleanRatings(p.ratings)
         : (Number(p.rating) > 0 ? [{ score: clampRating(p.rating), source: String(p.ratingSource || "").slice(0, 40) }] : [])
     }, p)));

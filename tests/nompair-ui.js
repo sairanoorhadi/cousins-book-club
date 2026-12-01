@@ -40,7 +40,7 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
   const rec = (id, title, o) => Object.assign({ id, title, author: 'A Writer',
     status: 'approved', by: 'Someone', pages: 300, genres: [], tropes: [], ageMin: 10,
     ageMax: 18, blurb: 'x', cover: '', ratings: [], endorsements: [], dislikes: [],
-    shortlist: false }, o || {});
+  }, o || {});
   const RECS = [rec('r1', 'The Last Graduate'), rec('r2', 'Piranesi'),
     rec('r3', 'Small Gods'), rec('r4', 'Red Queen')];
 
@@ -350,11 +350,9 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
   /* ===== 5. the launch warning ===== */
   console.log('\n=== launching with an untagged candidate ===');
   {
-    /* A closed round whose books are on the shortlist, which is what the
-       launch form offers as candidates. */
-    const recsShort = RECS.map(r => Object.assign({}, r,
-      { shortlist: ['r1', 'r2', 'r3'].indexOf(r.id) !== -1 }));
-    truth = fresh([nom({ closedAt: ago(2), closesAt: ago(2) })], recsShort);
+    /* The launch form stands up whatever the round nominated, so a closed
+       round is all it takes. */
+    truth = fresh([nom({ closedAt: ago(2), closesAt: ago(2) })]);
     p = await open();
     await intoVotePane(p);
     await intoClosedRound(p);
@@ -379,7 +377,7 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
     await p.close();
 
     /* now launch with r3 untagged */
-    truth = fresh([nom({ closedAt: ago(2), closesAt: ago(2) })], recsShort);
+    truth = fresh([nom({ closedAt: ago(2), closesAt: ago(2) })]);
     p = await open();
     await intoVotePane(p);
     await p.evaluate(() => { const b = document.getElementById('voteLaunch'); if (b) b.click(); });
@@ -392,7 +390,7 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
     await p.close();
 
     /* saying no stops it */
-    truth = fresh([nom({ closedAt: ago(2), closesAt: ago(2) })], recsShort);
+    truth = fresh([nom({ closedAt: ago(2), closesAt: ago(2) })]);
     p = await open({ refuse: true });
     await intoVotePane(p);
     await p.evaluate(() => { const b = document.getElementById('voteLaunch'); if (b) b.click(); });
@@ -407,7 +405,7 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
     const allTagged = nom({ closedAt: ago(2), closesAt: ago(2) });
     allTagged.nominated = allTagged.nominated.map(x =>
       Object.assign({}, x, { pair: x.pair || 'split' }));
-    truth = fresh([allTagged], recsShort);
+    truth = fresh([allTagged]);
     p = await open();
     await intoVotePane(p);
     await p.evaluate(() => { const b = document.getElementById('voteLaunch'); if (b) b.click(); });

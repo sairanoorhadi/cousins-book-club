@@ -39,7 +39,7 @@ function pageFile() {
   const rec = (id, title, o) => Object.assign({
     id, title, author: 'A Writer', status: 'approved', by: 'Someone', pages: 300,
     genres: ['Fantasy'], tropes: [], ageMin: 10, ageMax: 18, blurb: 'A book.',
-    cover: '', ratings: [], endorsements: [], dislikes: [], shortlist: false }, o || {});
+    cover: '', ratings: [], endorsements: [], dislikes: [] }, o || {});
 
   /* One round gone by and one taking nominations now. */
   const AUG = { id: 'nom-aug', type: 'nomination', kind: 'nominate', candidates: [],
@@ -61,7 +61,7 @@ function pageFile() {
     st.members.forEach(m => { m.top5 = []; });
     st.books = []; st.meetings = [];
     st.recs = [
-      rec('r1', 'The Shortlisted One', { shortlist: true }),
+      rec('r1', 'The Returning Other'),
       rec('r2', 'The Returning One'),
       rec('r3', 'My Own Pick'),
       rec('r4', 'The Popular One'),
@@ -160,7 +160,11 @@ function pageFile() {
   truth = fresh([AUG, OCT]); nomMine = 'r7';
   let p = await open(1280);
   let t = await tags(p);
-  check('r1 shortlisted beats everything', t.r1 && t.r1.text, t.r1.text === 'Shortlisted');
+  /* r1 used to read Shortlisted, and that tag won over everything else on
+     the cover. With the shortlist gone it shows what it always was: a book
+     that stood in August and is standing again. */
+  check('r1 now shows its nomination instead', t.r1 && t.r1.text,
+    t.r1.text === 'Nominated again');
   check('r2 stood before and stands again', t.r2 && t.r2.text, t.r2.text === 'Nominated again');
   check('r4 carries its count', t.r4 && t.r4.text, t.r4.text === 'Nominated ×3');
   check('r5 stood in August only', t.r5 && t.r5.text, t.r5.text === 'Prev. nominated Aug ’26');
@@ -224,7 +228,8 @@ function pageFile() {
   t = await tags(p);
   check('the line shows, the pill does not', [t.r2.pillShown, t.r2.lineShown],
     t.r2.pillShown === false && t.r2.lineShown === true);
-  check('r1 reads Shortlisted under the cover', t.r1.text, t.r1.text === 'Shortlisted');
+  check('r1 reads its nomination under the cover', t.r1.text,
+    t.r1.text === 'Nominated again');
   check('r3 is mine this time', t.r3.text, t.r3.text === 'Your nomination');
   check('r4 keeps its count', t.r4.text, t.r4.text === 'Nominated ×3');
   check('r5 is still the quiet one', [t.r5.text, t.r5.colour !== t.r2.colour],
@@ -259,16 +264,17 @@ function pageFile() {
   check('with no open round, August is history', [t.r2.text, t.r5.text, t.r7.text],
     t.r2.text === 'Prev. nominated Aug ’26' && t.r5.text === 'Prev. nominated Aug ’26' &&
     t.r7.text === 'Prev. nominated Aug ’26');
-  check('  and the shortlisted one is unmoved', t.r1.text, t.r1.text === 'Shortlisted');
+  check('  and r1 falls back to August with the rest', t.r1.text,
+    t.r1.text === 'Prev. nominated Aug ’26');
   check('  a book that never stood still has nothing', t.r6.pills, t.r6.pills === 0);
   await p.close();
 
   truth = fresh([]);                          /* no rounds at all, ever */
   p = await open(1280);
   t = await tags(p);
-  check('no rounds: only the shortlist speaks',
-    Object.keys(t).map(k => t[k].text),
-    t.r1.text === 'Shortlisted' && ['r2','r3','r4','r5','r6','r7'].every(k => t[k].pills === 0));
+  check('no rounds at all: every cover is bare',
+    Object.keys(t).map(k => t[k].pills),
+    ['r1','r2','r3','r4','r5','r6','r7'].every(k => t[k].pills === 0));
   await p.close();
 
   await b.close(); srv.close();

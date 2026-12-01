@@ -41,7 +41,7 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
   const rec = (id, title, o) => Object.assign({ id, title, author: 'A Writer',
     status: 'approved', by: 'Someone', pages: 300, genres: [], tropes: [], ageMin: 10,
     ageMax: 18, blurb: 'x', cover: '', ratings: [], endorsements: [], dislikes: [],
-    shortlist: false }, o || {});
+  }, o || {});
   const round = (o) => Object.assign({ id: 'nom-1', type: 'nomination', kind: 'nominate',
     candidates: [], opensAt: ago(9), closesAt: ago(1), cancelledAt: null, closedAt: ago(1),
     turnout: 1, nominated: [{ id: 'r1', n: 1, org: false }],
@@ -109,8 +109,8 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
       await p.fill('#admPass', '2608'); await p.click('#admUnlock'); await p.waitForTimeout(600);
     }
     /* the Vote tab, then Previous rounds, then the round itself: a closed
-       round's panel lives in the history, which is where its shortlist
-       buttons are too */
+       round's panel lives in the history, which is where the vote hand-off
+       lives too */
     await p.evaluate(() => {
       const t = [...document.querySelectorAll('[data-atab]')]
         .filter(x => x.getAttribute('data-atab') === 'vote')[0];
@@ -175,7 +175,6 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
       test: !!pane.querySelector('#nomReopenTest'),
       go: !!pane.querySelector('#nomReopenGo'),
       cancel: !!pane.querySelector('#nomReopenCancel'),
-      warns: /already on the shortlist/.test(pane.textContent),
     };
   });
   check('it asks before it applies', [form.go, form.cancel], form.go && form.cancel);
@@ -183,7 +182,6 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
     form.at === true && form.lasts === 4);
   check('  the email is ticked by default', form.mail, form.mail === true);
   check('  and the test option is there', form.test, form.test === true);
-  check('  no shortlist warning when none is on it', form.warns, form.warns === false);
 
   const shortcut = await p.evaluate(() => {
     const was = document.getElementById('nomReopenAt').value;
@@ -256,20 +254,9 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
       /Only one round runs at a time/.test(v.text));
   await p.close();
 
-  console.log('\n=== already shortlisted ===');
-  truth = fresh([round()], [rec('r1', 'The Book Thief', { shortlist: true }), rec('r2', 'Piranesi')]);
-  p = await open();
-  await p.click('[data-nomreopen]'); await p.waitForTimeout(400);
-  const warned = await p.evaluate(() => {
-    const t = document.getElementById('adminPane').textContent;
-    return { warns: /already on the shortlist/.test(t),
-      says: /wants doing again/.test(t),
-      go: !!document.querySelector('#nomReopenGo') };
-  });
-  check('it still allows it', warned.go, warned.go === true);
-  check('  and warns the shortlist needs redoing', [warned.warns, warned.says],
-    warned.warns === true && warned.says === true);
-  await p.close();
+  /* There was a section here about reopening a round whose books were
+     already on the shortlist. There is no shortlist: reopening a round now
+     only changes when it closes, and nothing downstream has to be redone. */
 
   await b.close(); srv.close();
   console.log(bad ? ('\n' + bad + ' FAILED') : '\nall good');

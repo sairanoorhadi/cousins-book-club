@@ -40,9 +40,9 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
   const rec = (id, title, o) => Object.assign({ id, title, author: 'A Writer',
     status: 'approved', by: 'Someone', pages: 300, genres: [], tropes: [], ageMin: 10,
     ageMax: 18, blurb: 'x', cover: '', ratings: [], endorsements: [], dislikes: [],
-    shortlist: false }, o || {});
+  }, o || {});
   const RECS = [rec('r1', 'The Book Thief'), rec('r2', 'Piranesi'),
-    rec('r3', 'Small Gods', { shortlist: true })];
+    rec('r3', 'Small Gods')];
 
   /* A vote, by default open with two candidates. */
   const vote = (o) => Object.assign({ id: 'v-1', type: 'vote', kind: 'rate',
@@ -54,7 +54,8 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
   /* A nominations round, by default open. */
   const nom = (o) => Object.assign({ id: 'nom-1', type: 'nomination', kind: 'nominate',
     candidates: [], opensAt: ago(2), closesAt: ahead(24), cancelledAt: null,
-    closedAt: null, turnout: 1, nominated: [{ id: 'r1', n: 1, org: false }],
+    closedAt: null, turnout: 2,
+    nominated: [{ id: 'r1', n: 1, org: false }, { id: 'r2', n: 1, org: false }],
     totals: null, winner: null, tied: null, parent: null }, o || {});
 
   const fresh = (rounds) => {
@@ -171,7 +172,7 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
     v.vote === true && v.noms === false);
   check('the candidate covers are there', { n: v.covers, titles: v.coverTitles },
     v.covers === 2);
-  check('only the candidates, not every shortlisted book',
+  check('only the books on the ballot, nothing else from the shelf',
     v.coverTitles.join('|'), v.coverTitles.indexOf('Small Gods') === -1);
   check('with the ballot under them', v.ballotHead, /vote now/i.test(String(v.ballotHead)));
   check('a row to rate each one', v.rateRows, v.rateRows === 2);
@@ -304,14 +305,12 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
   check('no page errors', p.errs.slice(0, 3), p.errs.length === 0);
   await p.close();
 
-  /* ===== 6b. Admin still has the shortlist and the launch form =====
-     The shortlist flag was kept: it is what "Add selected to shortlist" sets
-     and what the launch form offers as candidates. Removing the tab that
-     displayed it must not have taken either of those with it. */
-  console.log('\n=== Admin: the shortlist still drives the vote ===');
-  truth = fresh([]);
-  /* two shortlisted books, so the launch form has something to offer */
-  truth.recs[0].shortlist = true; truth.recs[1].shortlist = true;
+  /* ===== 6b. Admin: the launch form stands up the nominations =====
+     There is no shortlist any more. A vote runs on what a nominations round
+     produced, so the launch form's candidates are that round's books and
+     nothing else -- and with no round there is nothing to launch. */
+  console.log('\n=== Admin: the launch form ===');
+  truth = fresh([nom({ closedAt: ago(2), closesAt: ago(2) })]);
   p = await open();
   await p.click('#menuOpen'); await p.waitForTimeout(300);
   await p.click('#menuAdmin'); await p.waitForTimeout(700);
@@ -326,12 +325,11 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
   });
   await p.waitForTimeout(700);
   check('Admin opens on Recommendations', adm, adm === true);
-  check('the per-book shortlist button is still offered',
+  check('no per-book shortlist button survives',
     await p.evaluate(() => [...document.querySelectorAll('button')]
-      .filter(b => /add to shortlist|on the shortlist/i.test(b.textContent)).length),
-    await p.evaluate(() => [...document.querySelectorAll('button')]
-      .some(b => /add to shortlist|on the shortlist/i.test(b.textContent))));
-  /* the Vote pane's launch form, built from the shortlist */
+      .filter(b => /shortlist/i.test(b.textContent)).map(b => b.textContent.trim())),
+    await p.evaluate(() => ![...document.querySelectorAll('button')]
+      .some(b => /shortlist/i.test(b.textContent))));
   await p.evaluate(() => {
     const t = [...document.querySelectorAll('[data-atab]')]
       .filter(x => x.getAttribute('data-atab') === 'vote')[0];
@@ -340,14 +338,37 @@ const ahead = (h) => new Date(Date.parse(NOW) + h * 3600000).toISOString();
   await p.waitForTimeout(800);
   const launch = await p.evaluate(() => ({
     btn: !!document.getElementById('voteLaunch'),
-    /* one tickbox per shortlisted book: the launch form is still built out
-       of the shortlist flag, which is the thing the removed tab displayed */
     cands: [...document.querySelectorAll('[data-votecand]')].map(n => n.getAttribute('data-votecand')),
+    saysShortlist: /shortlist/i.test(document.getElementById('adminPane').textContent),
   }));
   check('the launch button is there', launch.btn, launch.btn === true);
-  check('with the shortlisted books as its candidates', launch.cands,
-    launch.cands.length === 3 && launch.cands.indexOf('r1') !== -1 &&
-    launch.cands.indexOf('r3') !== -1);
+  check('  standing up exactly what the round nominated', launch.cands,
+    launch.cands.length === 2 && launch.cands.slice().sort().join(',') === 'r1,r2');
+  check('  and the pane never says shortlist', launch.saysShortlist,
+    launch.saysShortlist === false);
+  check('no page errors', p.errs.slice(0, 3), p.errs.length === 0);
+  await p.close();
+
+  /* with no nominations round at all, there is nothing to vote on */
+  truth = fresh([]);
+  p = await open();
+  await p.click('#menuOpen'); await p.waitForTimeout(300);
+  await p.click('#menuAdmin'); await p.waitForTimeout(700);
+  if (await p.locator('#admPass').count()) {
+    await p.fill('#admPass', '2608'); await p.click('#admUnlock'); await p.waitForTimeout(800);
+  }
+  await p.evaluate(() => {
+    const t = [...document.querySelectorAll('[data-atab]')]
+      .filter(x => x.getAttribute('data-atab') === 'vote')[0];
+    if (t) t.click();
+  });
+  await p.waitForTimeout(800);
+  const bare = await p.evaluate(() => ({
+    btn: !!document.getElementById('voteLaunch'),
+    says: /open a nominations round first/i.test(document.getElementById('adminPane').textContent),
+  }));
+  check('no round: no launch form', bare.btn, bare.btn === false);
+  check('  and it says why', bare.says, bare.says === true);
   check('no page errors', p.errs.slice(0, 3), p.errs.length === 0);
   await p.close();
 
