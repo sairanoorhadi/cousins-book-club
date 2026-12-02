@@ -1,5 +1,5 @@
 {
-  "rev": 1894,
+  "rev": 1895,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3573,7 +3573,8 @@
           "id": "suggest-f1fa97b2-1ab",
           "n": 1,
           "org": false,
-          "pair": "split"
+          "pair": "split",
+          "why": "It's an adult fantasy with a lot of violence and gore, frequent swearing, drinking and plenty of sexual references. It's also long, and the setting is packed with historical and cultural detail that can be a lot to keep track of."
         },
         {
           "id": "suggest-6ccf5deb-801",
