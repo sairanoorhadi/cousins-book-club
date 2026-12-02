@@ -1,5 +1,5 @@
 {
-  "rev": 1877,
+  "rev": 1878,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3508,7 +3508,8 @@
           "id": "suggest-2b14f01f-7c5",
           "n": 0,
           "org": true,
-          "pair": "split"
+          "pair": "split",
+          "why": "The Help probably isn't appropriate for a 12-year-old. It's a long adult novel with mature content, including racial slurs, domestic violence and a graphic miscarriage."
         }
       ],
       "totals": null,
