@@ -2331,6 +2331,18 @@
         "vote": "down",
         "memberId": "mb-munn9nj7dj0fl"
       }
+    },
+    {
+      "id": "endorse-67de1f72-61f",
+      "kind": "endorse",
+      "at": "2026-12-02T02:41:57.811Z",
+      "payload": {
+        "recId": "suggest-39222c93-e0b",
+        "title": "The Lion, the Witch and the Wardrobe",
+        "name": "Zainab",
+        "vote": "up",
+        "memberId": "mb-mtcdg54c8cyyc"
+      }
     }
   ]
 }
