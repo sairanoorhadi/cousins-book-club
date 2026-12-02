@@ -1,5 +1,5 @@
 {
-  "rev": 1895,
+  "rev": 1896,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3579,7 +3579,8 @@
         {
           "id": "suggest-6ccf5deb-801",
           "n": 1,
-          "org": false
+          "org": false,
+          "pair": "split"
         },
         {
           "id": "suggest-2b14f01f-7c5",
