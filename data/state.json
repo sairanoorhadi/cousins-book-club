@@ -1,5 +1,5 @@
 {
-  "rev": 1892,
+  "rev": 1893,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -230,6 +230,39 @@
           "myScore": 4.5,
           "myReview": "",
           "ageMax": 100
+        },
+        {
+          "id": "",
+          "title": "Six of Crows",
+          "author": "Leigh Bardugo",
+          "cover": "https://covers.openlibrary.org/b/id/12667417-L.jpg",
+          "pages": 512,
+          "genres": [
+            "Fantasy",
+            "Young Adult",
+            "Young adult works",
+            "Juvenile works",
+            "Science Fiction",
+            "LGBTQ novels"
+          ],
+          "subgenres": [
+            "Heist Fantasy",
+            "Grimdark / Dark Fantasy",
+            "Gaslamp / Steampunk Fantasy",
+            "High / Secondary-World Fantasy",
+            "heist"
+          ],
+          "tropes": [
+            "found family",
+            "morally gray antihero"
+          ],
+          "level": "Ages 8-12",
+          "blurb": "Kaz Brekker runs a gang in the Barrel, the gambling-and-crime district of a merchant city built on canals and cold water. When a job comes his way — break a prisoner out of an unbreakable fortress across the sea — the payout is large enough that he assembles a crew of six, none of whom particularly trust each other. The book moves between their perspectives, so the heist unfolds alongside the reasons each of them needs the money. It's set in the same world as Bardugo's Shadow and Bone trilogy, but reads fine on its own.",
+          "ratings": [],
+          "myScore": 4.95,
+          "myReview": "",
+          "ageMin": 8,
+          "ageMax": 12
         }
       ],
       "notifyRecs": false
