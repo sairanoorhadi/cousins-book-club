@@ -1,5 +1,5 @@
 {
-  "rev": 1879,
+  "rev": 1880,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3484,7 +3484,8 @@
           "id": "suggest-629c3849-033",
           "n": 2,
           "org": true,
-          "pair": "split"
+          "pair": "split",
+          "why": "It's written for adults, and El's narration is dense, with long tangents and a lot of invented magic terms. There's also a fair amount of violence and swearing."
         },
         {
           "id": "rc-mockingbird",
