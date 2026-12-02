@@ -1,5 +1,5 @@
 {
-  "rev": 1881,
+  "rev": 1882,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3498,7 +3498,8 @@
           "id": "suggest-5b4bab6f-ca1",
           "n": 1,
           "org": false,
-          "pair": "together"
+          "pair": "together",
+          "why": "Red Queen is written for teens. It has one narrator, Mare, short chapters and a fast, straightforward plot. There's violence and a bit of romance, but nothing graphic or explicit, which puts it squarely in the 12+ range."
         },
         {
           "id": "suggest-3b3ebcb6-1b1",
