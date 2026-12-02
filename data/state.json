@@ -1,5 +1,5 @@
 {
-  "rev": 1887,
+  "rev": 1888,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3478,7 +3478,7 @@
       "closesAt": "2026-12-04T23:00:00.000Z",
       "cancelledAt": null,
       "closedAt": null,
-      "turnout": 7,
+      "turnout": 6,
       "nominated": [
         {
           "id": "suggest-629c3849-033",
@@ -3489,7 +3489,7 @@
         },
         {
           "id": "rc-mockingbird",
-          "n": 2,
+          "n": 1,
           "org": false,
           "pair": "together",
           "why": "To Kill a Mockingbird works for a 12-year-old because it's told by Scout, who is a kid herself, in a single, linear narrative that's easy to follow. It deals with heavy themes like racism, a rape trial and racial slurs, but they're handled without graphic detail. Schools commonly teach it at this age, so there's plenty of support for discussing it."
