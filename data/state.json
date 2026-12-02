@@ -1,5 +1,5 @@
 {
-  "rev": 1878,
+  "rev": 1879,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3502,7 +3502,8 @@
           "id": "suggest-3b3ebcb6-1b1",
           "n": 1,
           "org": false,
-          "pair": "split"
+          "pair": "split",
+          "why": "It has a big cast with lots of backstories, and it keeps jumping between timelines and flashbacks while the narrator stops to talk to the reader. That makes it hard to follow."
         },
         {
           "id": "suggest-2b14f01f-7c5",
