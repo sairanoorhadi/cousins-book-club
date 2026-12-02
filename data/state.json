@@ -1,5 +1,5 @@
 {
-  "rev": 1891,
+  "rev": 1892,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -203,7 +203,35 @@
         "Fantasy",
         "Fantasy"
       ],
-      "top5": [],
+      "top5": [
+        {
+          "id": "",
+          "title": "Harry Potter and the Goblet of Fire",
+          "author": "J. K. Rowling",
+          "cover": "https://covers.openlibrary.org/b/id/12059372-L.jpg",
+          "pages": 672,
+          "genres": [
+            "Fantasy",
+            "Adventure",
+            "Mystery"
+          ],
+          "subgenres": [
+            "Portal / Hidden-World Fantasy",
+            "Dark Fantasy",
+            "Magic School",
+            "Mystery-Thriller"
+          ],
+          "tropes": [
+            "conspiracies"
+          ],
+          "level": "Ages 0+",
+          "blurb": "Harry's fourth year at Hogwarts begins with the Quidditch World Cup and the news that the school will host the Triwizard Tournament, a dangerous contest between three magical schools. An impartial magical artifact selects one champion from each school — and then, impossibly, names Harry as a fourth. Too young to compete and widely assumed to have cheated his way in, he faces both the tournament's trials and the suspicion of nearly everyone around him. The book is noticeably longer and darker than the three before it, and the wider wizarding world opens up considerably.",
+          "ratings": [],
+          "myScore": 4.5,
+          "myReview": "",
+          "ageMax": 100
+        }
+      ],
       "notifyRecs": false
     },
     {
