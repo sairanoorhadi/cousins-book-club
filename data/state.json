@@ -1,5 +1,5 @@
 {
-  "rev": 1882,
+  "rev": 1883,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -485,7 +485,7 @@
       "status": "current",
       "cover": "https://covers.openlibrary.org/b/id/10206042-L.jpg",
       "badge": "",
-      "series": "",
+      "series": "Schoolomance",
       "seriesIndex": 1,
       "started": "2026-11-01",
       "finished": "",
