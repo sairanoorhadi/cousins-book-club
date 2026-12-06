@@ -1,5 +1,5 @@
 {
-  "rev": 1905,
+  "rev": 1906,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -337,6 +337,18 @@
       "fable": "",
       "goodreads": "",
       "hue": ""
+    },
+    {
+      "id": "mb-mxcdfruu2phda",
+      "name": "Aroush",
+      "joined": "2026-12-06",
+      "avatar": "",
+      "email": "",
+      "notifyRef": "sub-4744a078-0ad",
+      "emailHint": "a••••@gmail.com",
+      "notify": [],
+      "fable": "",
+      "goodreads": ""
     }
   ],
   "books": [
@@ -3348,7 +3360,8 @@
     "endorse-2c2f1e02-b69",
     "endorse-df53860a-307",
     "endorse-67de1f72-61f",
-    "endorse-02a2cc07-dfb"
+    "endorse-02a2cc07-dfb",
+    "join-91264d01-9c3"
   ],
   "vocab": {
     "genre": {
