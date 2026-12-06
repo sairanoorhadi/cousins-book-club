@@ -1,5 +1,5 @@
 {
-  "rev": 1900,
+  "rev": 1901,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -2826,7 +2826,12 @@
       "summarySource": "ai",
       "shortlist": false,
       "reviews": [],
-      "endorsements": [],
+      "endorsements": [
+        {
+          "name": "Zainab",
+          "at": "2026-12-02T02:41:57.811Z"
+        }
+      ],
       "dislikes": [
         {
           "name": "Eliza",
@@ -2977,7 +2982,12 @@
           "at": "2026-10-29T01:16:23.140Z"
         }
       ],
-      "dislikes": [],
+      "dislikes": [
+        {
+          "name": "Hadiqa",
+          "at": "2026-12-02T02:27:06.423Z"
+        }
+      ],
       "ratings": [
         {
           "score": 4.24,
@@ -3596,6 +3606,78 @@
       "tied": null,
       "parent": null,
       "at": "2026-11-29T20:47:09.504Z"
+    },
+    {
+      "id": "vote-mxc1jdoxt48s4",
+      "kind": "rate",
+      "candidates": [
+        {
+          "id": "suggest-f1fa97b2-1ab",
+          "title": "The Adventures of Amina Al-Sirafi",
+          "author": "Shannon A. Chakraborty",
+          "cover": "https://covers.openlibrary.org/b/id/13236045-L.jpg",
+          "pair": "split",
+          "why": "It's an adult fantasy with a lot of violence and gore, frequent swearing, drinking and plenty of sexual references. It's also long, and the setting is packed with historical and cultural detail that can be a lot to keep track of."
+        },
+        {
+          "id": "suggest-3b3ebcb6-1b1",
+          "title": "Everyone in My Family Has Killed Someone",
+          "author": "Benjamin Stevenson",
+          "cover": "https://covers.openlibrary.org/b/id/13260574-L.jpg",
+          "pair": "split",
+          "why": "It has a big cast with lots of backstories, and it keeps jumping between timelines and flashbacks while the narrator stops to talk to the reader. That makes it hard to follow."
+        },
+        {
+          "id": "suggest-2b14f01f-7c5",
+          "title": "The Help",
+          "author": "Kathryn Stockett",
+          "cover": "https://covers.openlibrary.org/b/id/8387264-L.jpg",
+          "pair": "split",
+          "why": "The Help probably isn't appropriate for a 12-year-old. It's a long adult novel with mature content, including racial slurs, domestic violence and a graphic miscarriage."
+        },
+        {
+          "id": "suggest-629c3849-033",
+          "title": "The Last Graduate",
+          "author": "Naomi Novik",
+          "cover": "https://www.indigo.ca/cdn/shop/files/1_9ddb9b99-17d7-41b5-82b1-dc4fbe0a2c56.jpg?v=1757328053",
+          "pair": "split",
+          "why": "It's written for adults, and El's narration is dense, with long tangents and a lot of invented magic terms. There's also a fair amount of violence and swearing."
+        },
+        {
+          "id": "suggest-5b4bab6f-ca1",
+          "title": "Red Queen",
+          "author": "Victoria Aveyard",
+          "cover": "https://covers.openlibrary.org/b/id/7434883-L.jpg",
+          "pair": "together",
+          "why": "Red Queen is written for teens. It has one narrator, Mare, short chapters and a fast, straightforward plot. There's violence and a bit of romance, but nothing graphic or explicit, which puts it squarely in the 12+ range."
+        },
+        {
+          "id": "suggest-6ccf5deb-801",
+          "title": "A Stage Set for Villains",
+          "author": "Shannon J. Spann",
+          "cover": "https://covers.openlibrary.org/b/id/15167289-L.jpg",
+          "pair": "split",
+          "why": "It's a dark fantasy romance with an 18-year-old main character. Plugged In rates it 16 and up, and its review notes frequent bloody and deadly scenes, including characters being forced to hurt themselves. The review also flags strong profanity throughout, including F- and S-words, and many sexual encounters, though none are described in detail. On top of that, it's long, and the dialogue is scripted like a play, which can be tricky to follow."
+        },
+        {
+          "id": "rc-mockingbird",
+          "title": "To Kill a Mockingbird",
+          "author": "Harper Lee",
+          "cover": "https://covers.openlibrary.org/b/olid/OL61995434M-L.jpg",
+          "pair": "together",
+          "why": "To Kill a Mockingbird works for a 12-year-old because it's told by Scout, who is a kid herself, in a single, linear narrative that's easy to follow. It deals with heavy themes like racism, a rape trial and racial slurs, but they're handled without graphic detail. Schools commonly teach it at this age, so there's plenty of support for discussing it."
+        }
+      ],
+      "opensAt": "2026-12-06T16:13:25.137Z",
+      "closesAt": "2026-12-07T03:00:00.000Z",
+      "cancelledAt": null,
+      "closedAt": null,
+      "turnout": 0,
+      "totals": null,
+      "winner": null,
+      "tied": null,
+      "parent": null,
+      "at": "2026-12-06T16:13:25.137Z"
     }
   ]
 }
