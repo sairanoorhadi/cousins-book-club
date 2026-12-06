@@ -2343,6 +2343,18 @@
         "vote": "up",
         "memberId": "mb-mtcdg54c8cyyc"
       }
+    },
+    {
+      "id": "endorse-02a2cc07-dfb",
+      "kind": "endorse",
+      "at": "2026-12-06T16:15:33.072Z",
+      "payload": {
+        "recId": "suggest-629c3849-033",
+        "title": "The Last Graduate",
+        "name": "Hadiqa",
+        "vote": "up",
+        "memberId": "mb-munn9nj7dj0fl"
+      }
     }
   ]
 }
