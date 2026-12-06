@@ -2355,6 +2355,18 @@
         "vote": "up",
         "memberId": "mb-munn9nj7dj0fl"
       }
+    },
+    {
+      "id": "endorse-9717ce6e-50d",
+      "kind": "endorse",
+      "at": "2026-12-06T18:15:39.731Z",
+      "payload": {
+        "recId": "rc-mockingbird",
+        "title": "To Kill a Mockingbird",
+        "name": "Pareesa",
+        "vote": "up",
+        "memberId": "mb-mvok3zcdl2qk6"
+      }
     }
   ]
 }
