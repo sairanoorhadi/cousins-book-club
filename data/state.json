@@ -1,5 +1,5 @@
 {
-  "rev": 1904,
+  "rev": 1905,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3344,7 +3344,11 @@
     "suggest-629c3849-033",
     "join-891b3911-d27",
     "suggest-6e17f95f-fa2",
-    "endorse-96981710-84f"
+    "endorse-96981710-84f",
+    "endorse-2c2f1e02-b69",
+    "endorse-df53860a-307",
+    "endorse-67de1f72-61f",
+    "endorse-02a2cc07-dfb"
   ],
   "vocab": {
     "genre": {
