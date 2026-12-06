@@ -495,6 +495,9 @@ a.getrow:hover{background:var(--sunk)}
 .shelfrow__geninline{display:contents}
 
 /* ============ recommendations ============ */
+/* The winner's ring and its glow are drawn outside the cover, so a grid
+   packed to the edge would clip them against the panel. */
+.recgrid:has(.votecand--win),.recgrid:has(.votecand--tied){padding:9px}
 .recgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:20px}
 /* An empty state is a sentence, not a book: it takes the whole row rather than
    being squeezed into the first column's width. */
@@ -1154,9 +1157,42 @@ a.getrow:hover{background:var(--sunk)}
   min-width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
 .voterow__s{grid-column:1/3;grid-row:3}
 .voterow__s input[type=range]{width:100%;margin:6px 0 0}
+/* The gold is --zest, the same yellow the club uses everywhere else, and it
+   is defined per theme -- #F5A800 on paper, a lighter #FFC44D on the dark
+   one -- so the wash and the ring both carry over without a second colour.
+   color-mix against transparent rather than a fixed tint, so the wash sits
+   on whatever the surface underneath happens to be. */
 .voterow--win{background:color-mix(in srgb, var(--zest) 26%, transparent);
   outline:2px solid var(--zest)}
 .voterow--tied{outline:2px dashed var(--flare)}
+/* ---------- the result's own marks ----------
+   One pill, on the winning row and on the winning cover. Solid rather than
+   outlined: it is the answer to the question the whole panel is asking, and
+   --on-zest is the ink that colour is paired with in both themes. */
+.winpill{display:inline-block;vertical-align:2px;border:1.5px solid var(--edge);
+  border-radius:999px;padding:1px 9px;background:var(--zest);color:var(--on-zest);
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  white-space:nowrap}
+/* Nothing has won, so this one is outlined rather than filled -- it is a
+   state, not a result. */
+.tiedpill{display:inline-block;vertical-align:2px;border:1.5px dashed currentColor;
+  border-radius:999px;padding:1px 9px;color:var(--flare);
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  white-space:nowrap}
+/* The cover and its caption travel together. The strip is drawn on every
+   card, empty or not, so one pill cannot drop the winner's cover below the
+   row it is in. */
+.votecand{position:relative;min-width:0;display:flex;flex-direction:column;gap:6px}
+/* Deeper than the pill itself, so the strip is the same height whether it
+   holds one or nothing and the covers stay level across the row. */
+.votecand__cap{min-height:22px;display:flex;align-items:center;justify-content:center}
+/* The ring is outside the cover rather than on it, so it does not eat into
+   the artwork, and the glow is the same colour at low alpha -- it reads on
+   the dark theme, where a plain border of any colour tends to vanish. */
+.votecand--win .reccard-wrap{outline:3px solid var(--zest);outline-offset:3px;
+  border-radius:5px;box-shadow:0 0 0 7px color-mix(in srgb, var(--zest) 22%, transparent)}
+.votecand--tied .reccard-wrap{outline:2px dashed var(--flare);outline-offset:3px;
+  border-radius:5px}
 .ballot__foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
 .ballot__turn{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-left:auto}
 .ballot__pick{display:flex;gap:10px;flex-wrap:wrap}
@@ -6273,7 +6309,9 @@ function voteRowHTML(v, c, opts){
   var pair = pairPillHTML(c.pair);
   return '<div class="voterow' + (opts.win ? " voterow--win" : "") +
       (opts.tied ? " voterow--tied" : "") + '">' +
-    '<span class="voterow__t">' + esc(c.title) + (opts.win ? " \u2605" : "") +
+    '<span class="voterow__t">' + esc(c.title) +
+      (opts.win ? " " + winPillHTML() : "") +
+      (opts.tied ? " " + tiedPillHTML() : "") +
       (pair ? " " + pair : "") + "</span>" +
     '<span class="voterow__a">' + esc(c.author || "") +
       (opts.note ? " \u00b7 " + esc(opts.note) : "") + "</span>" +
@@ -6283,6 +6321,55 @@ function voteRowHTML(v, c, opts){
 function voteAvg(r){
   var n = Number(r && r.raters) || 0;
   return n ? Math.round((Number(r.total) / n) * 10) / 10 : 0;
+}
+/* ---------- a closed vote's order ----------
+   Highest average first; a tie on the average goes to whoever more people
+   rated, and then to the author's surname. Read once and used for both the
+   covers and the rows, so the two cannot disagree about which book came
+   where -- they used to be in two different orders, the covers by
+   endorsements and the rows by whatever order the ballot was launched in.
+
+   Only once the count is published. Until then every average is nothing and
+   a sort would be shuffling, so the ballot's own order stands. */
+function voteResultsShowing(v){
+  return !!v && voteStatusOf(v) === "closed" && !v.resultsHidden && !!v.totals;
+}
+function voteTotalsBy(v){
+  var by = {};
+  ((v && v.totals) || []).forEach(function(r){ by[String(r.id)] = r; });
+  return by;
+}
+function voteRanked(v){
+  var cands = (v && v.candidates) || [];
+  if(!voteResultsShowing(v)) return cands.slice();
+  var by = voteTotalsBy(v);
+  return cands.slice().sort(function(a, b){
+    var ra = by[String(a.id)] || {}, rb = by[String(b.id)] || {};
+    return (Number(rb.avg || 0) - Number(ra.avg || 0)) ||
+      (Number(rb.raters || 0) - Number(ra.raters || 0)) ||
+      surname(a.author).localeCompare(surname(b.author), undefined,
+        { numeric: true, sensitivity: "base" }) ||
+      byTitle(a, b);
+  });
+}
+/* Who the result belongs to. Both come from the script's own count and are
+   only read here -- nothing on this page works either of them out, and
+   nothing writes them. A winner picked by hand clears the tie, so the two
+   cannot both be true; winner is tested first all the same. */
+function voteWinnerId(v){
+  return voteResultsShowing(v) && v.winner ? String(v.winner) : "";
+}
+function voteTiedIds(v){
+  if(!voteResultsShowing(v) || v.winner) return [];
+  return ((v && v.tied) || []).map(String);
+}
+var TIED_NOTE = "Tied \u2014 runoff coming";
+/* The one gold mark, on a cover and on a row alike. */
+function winPillHTML(){
+  return '<span class="winpill">\u2B50 Winner</span>';
+}
+function tiedPillHTML(){
+  return '<span class="tiedpill">' + esc(TIED_NOTE) + "</span>";
 }
 /* The ten buttons for one book. Nothing is pressed until the reader presses
    it: there is no default rating, because a default is an opinion nobody
@@ -6334,26 +6421,31 @@ function renderVote(){
     " members have voted</span>";
 
   if(st === "closed"){
-    var byId = {};
-    (v.totals || []).forEach(function(r){ byId[r.id] = r; });
-    var tiedIds = v.tied || [];
+    var byId = voteTotalsBy(v);
+    /* Both read off the script's own count. A winner picked by hand clears
+       the tie, so only one of these is ever non-empty. */
+    var winId = voteWinnerId(v);
+    var tiedIds = voteTiedIds(v);
     host.innerHTML = '<div class="ballot">' + head +
       '<p class="ballot__when">' + (v.totals
         ? "Closed " + esc(voteWhen(v.closedAt || v.closesAt)) + " · " +
           esc(v.turnout || 0) + " of " + esc(total) + " voted"
         : "Closed " + esc(voteWhen(v.closedAt || v.closesAt)) +
           " — the count has not been published yet.") + "</p>" +
-      '<div class="ballot__rows">' + (v.candidates || []).map(function(c){
-        var r = byId[c.id] || {};
+      /* Best first, and the same order the covers above are in. */
+      '<div class="ballot__rows">' + voteRanked(v).map(function(c){
+        var r = byId[String(c.id)] || {};
         return voteRowHTML(v, c, {
           right: v.totals ? (v.kind === "runoff" ? r.total : voteAvg(r).toFixed(1)) : "–",
-          win: v.winner && String(v.winner) === String(c.id),
-          tied: tiedIds.indexOf(c.id) !== -1,
+          win: !!winId && winId === String(c.id),
+          tied: tiedIds.indexOf(String(c.id)) !== -1,
           note: v.totals ? (v.kind === "runoff"
             ? (r.total === 1 ? "1 pick" : (r.total || 0) + " picks")
             : (r.raters || 0) + (r.raters === 1 ? " rating" : " ratings")) : "" });
       }).join("") + "</div>" +
-      (tiedIds.length ? '<p class="hint">Tied at the top. The organiser decides what happens next.</p>' : "") +
+      (tiedIds.length
+        ? '<p class="hint">Tied at the top — a runoff settles it. Nothing has won yet.</p>'
+        : "") +
       "</div>";
     return;
   }
@@ -7171,10 +7263,30 @@ function voteCandidateRecs(){
 }
 function renderVoteGrid(){
   var host = $("voteGrid"); if(!host) return;
-  var list = voteCandidateRecs().slice().sort(function(a, b){
-    return (recScore(b) - recScore(a)) || byTitle(a, b);
-  });
-  host.innerHTML = list.map(recCardHTML).join("");
+  var v = voteTabRound();
+  if(!v){ host.innerHTML = ""; return; }
+  var showing = voteResultsShowing(v);
+  var winId = voteWinnerId(v), tiedIds = voteTiedIds(v);
+  /* Once the count is out the covers stand in the result's order, which is
+     the order the rows below are in. Before that they are contenders rather
+     than places, so they keep the shelf's own ranking: most endorsed first.
+
+     Every card gets the caption strip, empty or not, so a winner's pill
+     does not push its cover out of line with the others. */
+  var list = showing
+    ? voteRanked(v).map(function(c){ return recById(c.id); }).filter(Boolean)
+    : voteCandidateRecs().slice().sort(function(a, b){
+        return (recScore(b) - recScore(a)) || byTitle(a, b);
+      });
+  host.innerHTML = list.map(function(r){
+    var win = showing && winId === String(r.id);
+    var tied = showing && tiedIds.indexOf(String(r.id)) !== -1;
+    return '<div class="votecand' + (win ? " votecand--win" : "") +
+        (tied ? " votecand--tied" : "") + '">' +
+      '<span class="votecand__cap">' +
+        (win ? winPillHTML() : tied ? tiedPillHTML() : "") + "</span>" +
+      recCardHTML(r) + "</div>";
+  }).join("");
 }
 /* Which half of the tab is speaking. They are mutually exclusive in practice
    -- launching a vote is what takes the nominations half away -- but each
