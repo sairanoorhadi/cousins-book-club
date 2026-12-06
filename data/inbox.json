@@ -2367,6 +2367,20 @@
         "vote": "up",
         "memberId": "mb-mvok3zcdl2qk6"
       }
+    },
+    {
+      "id": "join-91264d01-9c3",
+      "kind": "join",
+      "at": "2026-12-06T21:44:36.729Z",
+      "payload": {
+        "name": "Aroush",
+        "accountType": "member",
+        "fable": "",
+        "goodreads": "",
+        "note": "",
+        "emailRef": "sub-4744a078-0ad",
+        "emailHint": "a••••@gmail.com"
+      }
     }
   ]
 }
