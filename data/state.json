@@ -1,5 +1,5 @@
 {
-  "rev": 1914,
+  "rev": 1915,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -348,7 +348,8 @@
       "emailHint": "a••••@gmail.com",
       "notify": [],
       "fable": "",
-      "goodreads": ""
+      "goodreads": "",
+      "hue": ""
     }
   ],
   "books": [
@@ -572,10 +573,10 @@
         "mb-mv75yt4orjyed"
       ],
       "review": {
-        "rating": 0,
+        "rating": 3.6,
         "community": 3.9,
-        "text": "",
-        "by": ""
+        "text": "The prose of this book slowed down the pace of this book significantly and a faster pace for this book would have elevated the story significantly. ",
+        "by": "The Club"
       },
       "order": 1,
       "level": "Ages 13+",
