@@ -1,5 +1,5 @@
 {
-  "rev": 1954,
+  "rev": 1955,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1965,7 +1965,7 @@
       "bookId": "rc-mockingbird",
       "kind": "meeting",
       "date": "2026-12-31",
-      "time": "14:00",
+      "time": "16:00",
       "place": "Ferdinand",
       "chapters": "20-31",
       "pages": "97",
