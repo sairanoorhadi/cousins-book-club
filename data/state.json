@@ -1,5 +1,5 @@
 {
-  "rev": 1955,
+  "rev": 1956,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -2027,6 +2027,21 @@
       "points": [],
       "ready": [],
       "sent": {}
+    },
+    {
+      "id": "mt-mxcofrfc614vt",
+      "bookId": "suggest-629c3849-033",
+      "kind": "meeting",
+      "date": "2026-12-31",
+      "time": "17:00",
+      "place": "Ferdinand",
+      "chapters": "1-14",
+      "pages": "416",
+      "done": false,
+      "summary": "",
+      "photos": [],
+      "predictions": [],
+      "points": []
     }
   ],
   "recs": [
