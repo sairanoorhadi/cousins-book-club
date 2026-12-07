@@ -1,5 +1,5 @@
 {
-  "rev": 1957,
+  "rev": 1958,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -703,7 +703,11 @@
       "started": "2026-12-13",
       "finished": "",
       "progressPage": 0,
-      "members": [],
+      "members": [
+        "mb-saira",
+        "mb-mtaiuu788is5a",
+        "mb-mv75yt4orjyed"
+      ],
       "review": {
         "rating": 0,
         "community": 4.1,
