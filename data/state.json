@@ -1,5 +1,5 @@
 {
-  "rev": 1952,
+  "rev": 1953,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -719,6 +719,12 @@
           "kind": "link",
           "title": "Youtube - pt 1",
           "url": "https://www.youtube.com/watch?v=XuRK8HCXb1I"
+        },
+        {
+          "id": "get-mxcnljt9r73eu",
+          "kind": "link",
+          "title": "Youtube - pt 2",
+          "url": "https://www.youtube.com/watch?v=6yExPbaBoFQ"
         }
       ]
     }
