@@ -1,5 +1,5 @@
 {
-  "rev": 1940,
+  "rev": 1941,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -645,6 +645,12 @@
           "kind": "link",
           "title": "PDF",
           "url": "https://drive.google.com/file/d/1lmBlOkuhonLCoI-22SvLErHc9cl5g1wl/view?usp=drive_link"
+        },
+        {
+          "id": "get-mxcm5p2673ruq",
+          "kind": "link",
+          "title": "EPUB",
+          "url": "https://drive.google.com/file/d/18gDxoMOqS1gdlD7OdhozbpeEHjvfC3mj/view?usp=drive_link"
         }
       ]
     }
