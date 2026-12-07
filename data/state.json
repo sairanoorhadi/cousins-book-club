@@ -1,5 +1,5 @@
 {
-  "rev": 1959,
+  "rev": 1960,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -740,6 +740,12 @@
           "kind": "link",
           "title": "Youtube - pt 2",
           "url": "https://www.youtube.com/watch?v=6yExPbaBoFQ"
+        },
+        {
+          "id": "get-mxcw3whv6ox1o",
+          "kind": "link",
+          "title": "Mp3",
+          "url": "https://drive.google.com/file/d/1DxJGkW6wTeEZ5R0WQfkFYMqMRUmNUOqO/view?usp=drive_link"
         }
       ]
     }
@@ -2056,7 +2062,9 @@
       "summary": "",
       "photos": [],
       "predictions": [],
-      "points": []
+      "points": [],
+      "ready": [],
+      "sent": {}
     }
   ],
   "recs": [
