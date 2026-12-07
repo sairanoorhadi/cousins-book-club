@@ -1,5 +1,5 @@
 {
-  "rev": 1939,
+  "rev": 1940,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -639,7 +639,14 @@
       },
       "order": 0,
       "level": "Ages 13+",
-      "getbook": []
+      "getbook": [
+        {
+          "id": "get-mxcm5c3yauzqk",
+          "kind": "link",
+          "title": "PDF",
+          "url": "https://drive.google.com/file/d/1lmBlOkuhonLCoI-22SvLErHc9cl5g1wl/view?usp=drive_link"
+        }
+      ]
     }
   ],
   "meetings": [
