@@ -1,5 +1,5 @@
 {
-  "rev": 1943,
+  "rev": 1944,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -681,15 +681,15 @@
       "status": "current",
       "cover": "https://www.indigo.ca/cdn/shop/files/1_9ddb9b99-17d7-41b5-82b1-dc4fbe0a2c56.jpg?v=1757328053",
       "badge": "",
-      "series": "",
-      "seriesIndex": 1,
-      "started": "2026-12-06",
+      "series": "Schoolomance",
+      "seriesIndex": 2,
+      "started": "2026-12-13",
       "finished": "",
       "progressPage": 0,
       "members": [],
       "review": {
         "rating": 0,
-        "community": 4.11,
+        "community": 4.1,
         "text": "",
         "by": ""
       },
