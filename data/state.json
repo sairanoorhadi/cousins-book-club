@@ -1,5 +1,5 @@
 {
-  "rev": 1926,
+  "rev": 1927,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -606,6 +606,39 @@
           "url": "https://vaughanpl.bibliocommons.com/v2/record/S130C507419?locale=en-CA"
         }
       ]
+    },
+    {
+      "id": "rc-mockingbird",
+      "title": "To Kill a Mockingbird",
+      "author": "Harper Lee",
+      "pages": 323,
+      "genres": [
+        "Classic",
+        "Literary Fiction",
+        "Coming-of-Age"
+      ],
+      "subgenres": [],
+      "tropes": [],
+      "ageMin": 13,
+      "ageMax": 100,
+      "blurb": "Scout Finch grows up in Depression-era Alabama watching her father defend a Black man falsely accused of assault. A courtroom drama told from a child's shoulder height, where the neighbour everyone fears turns out to be the one paying attention.",
+      "status": "current",
+      "cover": "https://covers.openlibrary.org/b/olid/OL61995434M-L.jpg",
+      "badge": "",
+      "series": "",
+      "seriesIndex": 1,
+      "started": "2026-12-06",
+      "finished": "",
+      "progressPage": 0,
+      "members": [],
+      "review": {
+        "rating": 0,
+        "community": 4.3,
+        "text": "",
+        "by": ""
+      },
+      "order": 0,
+      "level": "Ages 13+"
     }
   ],
   "meetings": [
@@ -1843,47 +1876,6 @@
       "ratings": [
         {
           "score": 4.4,
-          "source": "Goodreads"
-        }
-      ],
-      "tropes": [],
-      "subgenres": []
-    },
-    {
-      "id": "rc-mockingbird",
-      "title": "To Kill a Mockingbird",
-      "author": "Harper Lee",
-      "pages": 323,
-      "genres": [
-        "Classic",
-        "Literary Fiction",
-        "Coming-of-Age"
-      ],
-      "level": "Ages 13+",
-      "by": "Saira",
-      "status": "approved",
-      "at": "",
-      "cover": "https://covers.openlibrary.org/b/olid/OL61995434M-L.jpg",
-      "blurb": "Scout Finch grows up in Depression-era Alabama watching her father defend a Black man falsely accused of assault. A courtroom drama told from a child's shoulder height, where the neighbour everyone fears turns out to be the one paying attention.",
-      "shortlist": false,
-      "summarySource": "own",
-      "reviews": [],
-      "endorsements": [
-        {
-          "name": "Zainab",
-          "at": "2026-09-08T22:51:24.073Z"
-        },
-        {
-          "name": "Eliza",
-          "at": "2026-10-26T20:32:40.449Z"
-        }
-      ],
-      "ageMin": 13,
-      "ageMax": 100,
-      "dislikes": [],
-      "ratings": [
-        {
-          "score": 4.3,
           "source": "Goodreads"
         }
       ],
