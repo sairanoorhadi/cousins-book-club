@@ -1,5 +1,5 @@
 {
-  "rev": 1923,
+  "rev": 1924,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -3694,8 +3694,58 @@
       "cancelledAt": null,
       "closedAt": "2026-12-07T00:47:10.119Z",
       "turnout": 9,
-      "totals": null,
-      "winner": null,
+      "totals": [
+        {
+          "id": "rc-mockingbird",
+          "title": "To Kill a Mockingbird",
+          "total": 63,
+          "raters": 9,
+          "avg": 7
+        },
+        {
+          "id": "suggest-629c3849-033",
+          "title": "The Last Graduate",
+          "total": 61,
+          "raters": 9,
+          "avg": 6.8
+        },
+        {
+          "id": "suggest-3b3ebcb6-1b1",
+          "title": "Everyone in My Family Has Killed Someone",
+          "total": 53,
+          "raters": 9,
+          "avg": 5.9
+        },
+        {
+          "id": "suggest-6ccf5deb-801",
+          "title": "A Stage Set for Villains",
+          "total": 50,
+          "raters": 9,
+          "avg": 5.6
+        },
+        {
+          "id": "suggest-2b14f01f-7c5",
+          "title": "The Help",
+          "total": 43,
+          "raters": 9,
+          "avg": 4.8
+        },
+        {
+          "id": "suggest-5b4bab6f-ca1",
+          "title": "Red Queen",
+          "total": 43,
+          "raters": 9,
+          "avg": 4.8
+        },
+        {
+          "id": "suggest-f1fa97b2-1ab",
+          "title": "The Adventures of Amina Al-Sirafi",
+          "total": 39,
+          "raters": 9,
+          "avg": 4.3
+        }
+      ],
+      "winner": "rc-mockingbird",
       "tied": null,
       "parent": null,
       "at": "2026-12-06T16:13:25.137Z"
