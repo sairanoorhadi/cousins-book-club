@@ -1,5 +1,5 @@
 {
-  "rev": 1932,
+  "rev": 1933,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -638,7 +638,8 @@
         "by": ""
       },
       "order": 0,
-      "level": "Ages 13+"
+      "level": "Ages 13+",
+      "getbook": []
     }
   ],
   "meetings": [
@@ -1871,6 +1872,21 @@
         "mb-mv75yt4orjyed"
       ],
       "sent": {}
+    },
+    {
+      "id": "mt-mxcl9an6o577y",
+      "bookId": "rc-mockingbird",
+      "kind": "meeting",
+      "date": "2026-12-13",
+      "time": "18:00",
+      "place": "Online - Discord",
+      "chapters": "1-5",
+      "pages": "56",
+      "done": false,
+      "summary": "",
+      "photos": [],
+      "predictions": [],
+      "points": []
     }
   ],
   "recs": [
