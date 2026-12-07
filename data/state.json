@@ -1,5 +1,5 @@
 {
-  "rev": 1911,
+  "rev": 1912,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1804,7 +1804,9 @@
       "photos": [],
       "predictions": [],
       "points": [],
-      "ready": [],
+      "ready": [
+        "mb-mv75yt4orjyed"
+      ],
       "sent": {}
     }
   ],
