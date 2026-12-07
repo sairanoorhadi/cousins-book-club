@@ -2381,6 +2381,40 @@
         "emailRef": "sub-4744a078-0ad",
         "emailHint": "a••••@gmail.com"
       }
+    },
+    {
+      "id": "suggest-020a18a9-223",
+      "kind": "suggest",
+      "at": "2026-12-07T19:38:58.750Z",
+      "payload": {
+        "title": "The Faraway Inn",
+        "author": "Sarah Beth Durst",
+        "pages": 393,
+        "ageMin": 12,
+        "ageMax": 100,
+        "level": "Ages 12+",
+        "genres": [
+          "Young Adult",
+          "Fantasy",
+          "Romance"
+        ],
+        "subgenres": [
+          "Cozy",
+          "Mystery"
+        ],
+        "tropes": [],
+        "blurb": "After a devastating heartbreak, a teen girl decides to spend her summer helping her eccentric great aunt manage her quaint Vermont inn--but this fixer-upper is hiding a magical secret--in this cozy and irresistable new fantasy from the New York Times bestselling author of The Spellshop. Sixteen-year-old Calisa is desperate for a change of scenery after her lying ex ruins her perfect Brooklyn summer. When her parents suggest she head to rural Vermont to help her great-aunt run her cozy bed and breakfast for a few months, she jumps at the chance. But when Calisa arrives at the B&B, she's shocked to find a rundown inn with only a handful of guests. And to make matters worse, upon meeting with her great-aunt it quickly becomes clear that Calisa was not invited. Auntie Zee is determined to keep anyone from messing with her beloved inn...even if it is clear she needs the help. To earn her keep, Calisa sets to work fixing up the inn, enlisting extra help from the groundskeeper's (handsome) son. But the longer she stays, the more it becomes evident that there is something strange about the B&B-and its residents. Something almost...otherworldly. The inn is keeping a magical secret—but to protect the place she's come to love, Calisa must unravel the truth of it, and her aunt, before it's too late.",
+        "summarySource": "fetched",
+        "cover": "https://m.media-amazon.com/images/I/81n94KJlQQL._SY522_.jpg",
+        "by": "Saira",
+        "byId": "mb-saira",
+        "ratings": [
+          {
+            "score": 4.11,
+            "source": "Goodreads"
+          }
+        ]
+      }
     }
   ]
 }
