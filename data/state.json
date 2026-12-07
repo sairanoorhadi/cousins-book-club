@@ -1,5 +1,5 @@
 {
-  "rev": 1936,
+  "rev": 1937,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1897,6 +1897,21 @@
       "place": "Online - Discord",
       "chapters": "12-19",
       "pages": "130",
+      "done": false,
+      "summary": "",
+      "photos": [],
+      "predictions": [],
+      "points": []
+    },
+    {
+      "id": "mt-mxclg6v51octx",
+      "bookId": "rc-mockingbird",
+      "kind": "meeting",
+      "date": "2026-12-20",
+      "time": "18:00",
+      "place": "Online - Discord",
+      "chapters": "6-11",
+      "pages": "73",
       "done": false,
       "summary": "",
       "photos": [],
