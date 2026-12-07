@@ -1,5 +1,5 @@
 {
-  "rev": 1935,
+  "rev": 1936,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -1882,6 +1882,21 @@
       "place": "Ferdinand",
       "chapters": "20-31",
       "pages": "97",
+      "done": false,
+      "summary": "",
+      "photos": [],
+      "predictions": [],
+      "points": []
+    },
+    {
+      "id": "mt-mxclfg0y4qr8m",
+      "bookId": "rc-mockingbird",
+      "kind": "meeting",
+      "date": "2026-12-27",
+      "time": "18:00",
+      "place": "Online - Discord",
+      "chapters": "12-19",
+      "pages": "130",
       "done": false,
       "summary": "",
       "photos": [],
