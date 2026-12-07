@@ -1,5 +1,5 @@
 {
-  "rev": 1950,
+  "rev": 1951,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -657,6 +657,12 @@
           "kind": "link",
           "title": "Audiobook - Youtube",
           "url": "https://www.youtube.com/watch?v=gVHq6WWIMNA"
+        },
+        {
+          "id": "get-mxcnksatb34sr",
+          "kind": "link",
+          "title": "Mp3",
+          "url": "https://drive.google.com/file/d/1IWz53JTBEsVpadZ5PVVRdsRLmB-lHbLo/view?usp=drive_link"
         }
       ]
     },
@@ -1961,7 +1967,9 @@
       "summary": "",
       "photos": [],
       "predictions": [],
-      "points": []
+      "points": [],
+      "ready": [],
+      "sent": {}
     },
     {
       "id": "mt-mxclfg0y4qr8m",
@@ -1976,7 +1984,9 @@
       "summary": "",
       "photos": [],
       "predictions": [],
-      "points": []
+      "points": [],
+      "ready": [],
+      "sent": {}
     },
     {
       "id": "mt-mxclg6v51octx",
@@ -1991,7 +2001,9 @@
       "summary": "",
       "photos": [],
       "predictions": [],
-      "points": []
+      "points": [],
+      "ready": [],
+      "sent": {}
     },
     {
       "id": "mt-mxclgvkvsi2js",
@@ -2007,7 +2019,8 @@
       "photos": [],
       "predictions": [],
       "points": [],
-      "ready": []
+      "ready": [],
+      "sent": {}
     }
   ],
   "recs": [
