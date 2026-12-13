@@ -1,5 +1,5 @@
 {
-  "rev": 1964,
+  "rev": 1965,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -2044,7 +2044,16 @@
       "done": false,
       "summary": "",
       "photos": [],
-      "predictions": [],
+      "predictions": [
+        {
+          "id": "pred-64661ad3-569",
+          "text": "The book is going to get better",
+          "by": "",
+          "byIds": [
+            "mb-mtcdg54c8cyyc"
+          ]
+        }
+      ],
       "points": [],
       "ready": [
         "mb-mv75yt4orjyed",
