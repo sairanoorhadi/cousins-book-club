@@ -1,5 +1,5 @@
 {
-  "rev": 1966,
+  "rev": 1967,
   "club": {
     "name": "Cousins Book Club",
     "tagline": "",
@@ -2041,7 +2041,7 @@
       "place": "Online - Discord",
       "chapters": "1-5",
       "pages": "56",
-      "done": false,
+      "done": true,
       "summary": "",
       "photos": [],
       "predictions": [
